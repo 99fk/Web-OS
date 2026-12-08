@@ -26,7 +26,7 @@
 
 ## 💻 Usage
 
-1. **Download:** [Download index.html](https://99fk.github.io/web-os/)
+1. **Download:** [index.html](https://99fk.github.io/Web-OS/)
 2. **Open:** In any modern browser (`file://` or via GitHub Pages)
 3. **Manage apps & files:** Launch, create, edit, export, import
 
@@ -34,8 +34,9 @@
 
 ## 💡 Notes
 
-This project is designed to be minimalistic and self-contained.  
-You can host it on GitHub Pages or IPFS, use it as a portable offline desktop, or integrate your own single-file web apps.
+This project is designed to be minimalistic and self-contained.
+
+You can host it on GitHub Pages or [IPFS](https://ipfs.tech), use it as a portable offline desktop, or integrate your own single-file web apps.
 
 - No OS data is sent to the internet (custom apps can only make network requests if their own code initiates them).
 - All core functions work completely offline.
@@ -52,6 +53,6 @@ The developer assumes no liability for any data loss or misuse.
 
 ## ❤️ Credits
 
-Created with contributions from **Google Gemini** and **OpenAI ChatGPT**.
+Created with contributions from **[Google Gemini](https://gemini.google.com)** and **[OpenAI ChatGPT](https://chatgpt.com)**.
 
 Enjoy your ultimate offline desktop! 🚀

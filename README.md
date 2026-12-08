@@ -2,6 +2,12 @@
 
 **Web-OS** is a browser-based desktop environment for running HTML/JS apps, mini-games, and local files – all within a single file.  
 
+[👉 Start now](https://99fk.github.io/Web-OS/)
+
+---
+
+<img width="49%" alt="Cover" src="https://github.com/user-attachments/assets/9e5dc593-e012-4cdc-8937-fd23899e1cc9" />
+
 ---
 
 ## ✅ Features

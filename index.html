@@ -1,0 +1,929 @@
+<!--
+
+Web-OS
+
+Copyright (C) 2026 - Fatih (https://github.com/99fk)
+
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU General Public License as published by
+the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
+
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+GNU General Public License for more details.
+
+You should have received a copy of the GNU General Public License
+along with this program.  If not, see <https://www.gnu.org/licenses/>.
+
+-->
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Web-OS</title>
+    <link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAABs0lEQVR42u2bPQ7CMAyFW4uNhZGdjYHbIHENNo7QrdfgRGzsjCzMsICI2ibkxyl5jr1FaaW+L7bjNnXTqNVtbdDVz+6JoerU8gJAER4Bog0Rvt6cIXTfrgdvEK2PeBThThAWCCRV/OjZLWFMUsX7QiCvGyVBcOaANyHbDWZMDa+5ddvv3OniPfeXnGDkA4rNrObYFDgcu+ZKMPJdfVGhYOQCaio3ik0k5ngY1+bYNVeCLbiyqUtYaaKjPKD6EFAAQm2UA0rbp9UDZt8F9rtmuepFin3cj+oBCkABKAAFoAC4AUxtL9UA+IhHhcAaAo/7EQ4E5XB9JAhJAFwlMwqE5BBYrnorCISQYMsBqN7AmgQRIbAXQmghka0SRPGGrKWwDUJJH1yyAkCoE2hu8aV5wKJW4dneBZDEswJAFM8SAqjCs74NoojP9jaIdLDCugvECk+tC1KAE5do1OM0+ufKiy+Fq8sBiB6kByMK4GPG/7PIJz1eW23Mv8J1hIBQL7Ct/k8PkADhl4YxgAEhZAijZ5/oG/JqmkKr+CYXzdI0FdQ2B2tRbXMSQCQ3TqKCCGidVavdXtACvxKmZcqVAAAAAElFTkSuQmCC">
+    <style>
+        /* 🎨 DYNAMISCHE SYSTEM-VARIABLEN */
+        :root {
+            --icon-size: 85px;
+            --icon-font-size: 36px;
+            --accent-color: #00ff88;
+            --bg-wallpaper: radial-gradient(circle at center, #111827 0%, #030712 100%);
+        }
+
+        * { box-sizing: border-box; user-select: none; }
+        body { margin: 0; padding: 0; background: #000; color: #fff; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; height: 100vh; overflow: hidden; }
+
+        /* 🚀 STARTSCREEN OVERLAY */
+        #bootScreen {
+            position: fixed; inset: 0; background: #0a0a0a; z-index: 100000;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        #bootBtn {
+            padding: 20px 40px; font-size: 22px; font-weight: bold; color: var(--accent-color);
+            background: #151515; border: 2px solid var(--accent-color); border-radius: 12px; cursor: pointer;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.5); transition: 0.2s;
+        }
+        #bootBtn:hover { background: var(--accent-color); color: #000; box-shadow: 0 0 30px var(--accent-color); }
+
+        /* 🖥️ DESKTOP AREA */
+        #desktop {
+            width: 100vw; height: calc(100vh - 45px); position: relative;
+            background: var(--bg-wallpaper); background-size: cover; background-position: center;
+            display: flex; flex-wrap: wrap; flex-direction: column; align-content: flex-start;
+            padding: 20px; gap: 15px; overflow: hidden; transition: background 0.3s;
+        }
+        #desktop.drag-over { border: 4px dashed var(--accent-color); background: rgba(0,255,136,0.1); }
+
+        /* 🖼️ DESKTOP ICONS */
+        .icon {
+            width: var(--icon-size); padding: 10px; border-radius: 8px; text-align: center;
+            cursor: pointer; display: flex; flex-direction: column; align-items: center; transition: 0.1s;
+        }
+        .icon:hover { background: rgba(255, 255, 255, 0.1); }
+        .icon-img { width: var(--icon-font-size); height: var(--icon-font-size); fill: var(--accent-color); margin-bottom: 5px; }
+        .icon-label { font-size: 12px; color: #eee; text-shadow: 1px 1px 3px #000; word-break: break-word; }
+
+        /* 🪟 DRAGGABLE WINDOWS */
+        .win {
+            position: absolute; background: #121212; border: 1px solid #333; border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8); display: flex; flex-direction: column;
+            overflow: hidden; min-width: 320px; min-height: 220px;
+        }
+        .win-header {
+            background: #1e1e1e; padding: 8px 12px; display: flex; justify-content: space-between;
+            align-items: center; border-bottom: 1px solid #333; cursor: move; font-size: 13px; font-weight: bold;
+        }
+        .win-close { background: #aa2222; color: #fff; border: none; padding: 3px 10px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .win-close:hover { background: #ff3333; }
+        .win-body { flex: 1; position: relative; background: #000; overflow: auto; display: flex; flex-direction: column; }
+        .win-iframe { width: 100%; height: 100%; border: none; background: #fff; flex: 1; }
+
+        /* ⚙️ EINSTELLUNGEN FORMULAR STYLES */
+        .settings-content { padding: 15px; }
+        .settings-group { margin-bottom: 18px; }
+        .settings-group label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 6px; color: var(--accent-color); }
+        .settings-group select, .settings-group input[type="text"], .settings-group input[type="range"] {
+            width: 100%; padding: 8px; background: #1a1a1a; color: #fff; border: 1px solid #444; border-radius: 4px; outline: none;
+        }
+        .settings-btn {
+            background: var(--accent-color); color: #000; font-weight: bold; border: none;
+            padding: 10px 20px; border-radius: 5px; cursor: pointer; width: 100%; margin-top: 10px;
+        }
+
+        /* 📟 TERMINAL STYLES */
+        .term-container { width: 100%; height: 100%; background: #050505; color: var(--accent-color); padding: 10px; font-family: monospace; font-size: 13px; display: flex; flex-direction: column; cursor: text; }
+        .term-output { flex: 1; overflow-y: auto; white-space: pre-wrap; word-break: break-word; }
+        .term-line { display: flex; margin-top: 5px; }
+        .term-prompt { color: #0088ff; margin-right: 8px; font-weight: bold; }
+        .term-input { flex: 1; background: transparent; border: none; color: #fff; font-family: monospace; font-size: 13px; outline: none; }
+
+        /* 📊 STARTLEISTE (TASKBAR) */
+        #taskbar {
+            height: 45px; background: #0d0d0d; border-top: 1px solid #222;
+            display: flex; align-items: center; justify-content: space-between; padding: 0 10px;
+            position: fixed; bottom: 0; left: 0; right: 0; z-index: 99999;
+        }
+        #startBtn {
+            background: var(--accent-color); color: #000; font-weight: bold; border: none;
+            padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px;
+        }
+        #taskbarApps { display: flex; gap: 8px; flex: 1; margin-left: 15px; overflow-x: auto; }
+        .taskbar-tab { background: #222; color: #ccc; border: 1px solid #444; padding: 6px 12px; border-radius: 4px; font-size: 12px; cursor: pointer; }
+        .taskbar-tab.active { background: #333; color: var(--accent-color); border-color: var(--accent-color); }
+        #clock { font-size: 13px; font-family: monospace; color: #aaa; padding-left: 10px; }
+
+        /* 📜 STARTMENÜ */
+        #startMenu {
+            display: none; position: fixed; bottom: 50px; left: 10px; width: 250px;
+            background: #181818; border: 1px solid #333; border-radius: 8px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.8); z-index: 999999; padding: 10px;
+        }
+        .menu-item { padding: 10px; color: #eee; cursor: pointer; border-radius: 4px; font-size: 13px; display: flex; align-items: center; gap: 10px; }
+        .menu-item:hover { background: #282828; color: var(--accent-color); }
+        .manager-content { padding: 14px; color: #eee; overflow: auto; }
+        .manager-content input, .manager-content textarea { width: 100%; padding: 9px; margin: 5px 0 12px; background: #181818; color: #fff; border: 1px solid #444; border-radius: 5px; font: inherit; user-select: text; }
+        .manager-content textarea { min-height: 190px; resize: vertical; font-family: monospace; font-size: 12px; }
+        .manager-content label { display:block; color:var(--accent-color); font-size:12px; font-weight:bold; }
+        .manager-actions { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0 16px; }
+        .manager-actions button, .app-row button { background:#252525; color:#eee; border:1px solid #444; padding:7px 10px; border-radius:5px; cursor:pointer; }
+        .manager-actions button.primary { background:var(--accent-color); color:#000; border-color:var(--accent-color); font-weight:bold; }
+        .app-list { border-top:1px solid #333; margin-top:12px; }
+        .app-row { display:flex; align-items:center; gap:8px; padding:9px 2px; border-bottom:1px solid #292929; }
+        .app-row .app-row-name { flex:1; min-width:0; overflow-wrap:anywhere; }
+        .app-row .app-row-icon { font-size:22px; width:30px; text-align:center; }
+        .manager-note { color:#aaa; font-size:12px; line-height:1.45; margin:8px 0 14px; }
+        .menu-icon { width: 20px; height: 20px; fill: var(--accent-color); }
+    </style>
+</head>
+<body>
+
+    <!-- 🚀 Start Overlay -->
+    <div id="bootScreen">
+        <button id="bootBtn">INITIATE WEB-OS</button>
+    </div>
+
+    <!-- 🖥️ Desktop -->
+    <div id="desktop"></div>
+
+    <!-- 📜 Startmenü -->
+    <div id="startMenu">
+        <div class="menu-item" onclick="openSettingsWindow(); toggleStartMenu();">
+            <svg class="menu-icon" viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94Z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
+            Einstellungen
+        </div>
+        <div class="menu-item" onclick="openAppManager(); toggleStartMenu();">
+            <span style="width:20px;text-align:center">🧩</span> Apps verwalten
+        </div>
+        <div class="menu-item" onclick="openTerminalWindow(); toggleStartMenu();">
+            <svg class="menu-icon" viewBox="0 0 24 24"><path d="M20,4H4C2.89,4 2,4.89 2,6V18C2,19.1 2.89,20 4,20H20C21.1,20 22,19.1 22,18V6C22,4.89 21.1,4 20,4ZM12,18H4V16H12V18ZM19.29,10.71L15.71,14.29C15.53,14.47 15.28,14.59 15,14.59C14.72,14.59 14.47,14.47 14.29,14.29L12.88,12.88L16.41,9.34L12.88,5.81L14.29,4.4L19.29,9.4C19.68,9.79 19.68,10.32 19.29,10.71Z"/></svg>
+            Terminal
+        </div>
+    </div>
+
+    <!-- 📊 Taskbar -->
+    <div id="taskbar">
+        <button id="startBtn" onclick="toggleStartMenu()">⚡ Start</button>
+        <div id="taskbarApps"></div>
+        <div id="clock">00:00:00</div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 🎨 SVG ICON BIBLIOTHEK (Zero Dependency)
+        // ==========================================
+        const SVGS = {
+            terminal: `<svg viewBox="0 0 24 24"><path d="M20,4H4C2.89,4 2,4.89 2,6V18C2,19.1 2.89,20 4,20H20C21.1,20 22,19.1 22,18V6C22,4.89 21.1,4 20,4ZM12,18H4V16H12V18ZM19.29,10.71L15.71,14.29C15.53,14.47 15.28,14.59 15,14.59C14.72,14.59 14.47,14.47 14.29,14.29L12.88,12.88L16.41,9.34L12.88,5.81L14.29,4.4L19.29,9.4C19.68,9.79 19.68,10.32 19.29,10.71Z"/></svg>`,
+            settings: `<svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94Z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>`,
+            file: `<svg viewBox="0 0 24 24"><path d="M14,2H6C4.9,2 4.01,2.9 4.01,4L4,20C4,21.1 4.89,22 5.99,22H18C19.1,22 20,21.1 20,20V8L14,2ZM13,9V3.5L18.5,9H13Z"/></svg>`,
+            video: `<svg viewBox="0 0 24 24"><path d="M18,4L20,8H17L15,4H13L15,8H12L10,4H8L10,8H7L5,4H4C2.9,4 2.01,4.9 2.01,6L2,18C2,19.1 2.9,20 4,20H20C21.1,20 22,19.1 22,18V6C22,4.89 21.1,4 20,4H18Z"/></svg>`
+        };
+
+        // ==========================================
+        // 📦 VORINSTALLIERTE DEMO-APPS (ERSTSTART)
+        // ==========================================
+        const DEFAULT_DEMO_APPS = [
+            {
+                id: 'demo_welcome',
+                name: 'Willkommen',
+                icon: '🚀',
+                code: `<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="UTF-8"><style>
+body{margin:0;padding:24px;background:#0b0f17;color:#e5e7eb;font-family:system-ui,sans-serif;line-height:1.6}
+h1{color:#00ff88;margin-top:0;font-size:22px}
+code{background:#161b26;color:#00ff88;padding:2px 6px;border-radius:4px}
+.box{background:#121824;border:1px solid #243044;border-radius:8px;padding:14px;margin-top:14px}
+</style></head>
+<body>
+<h1>⚡ Web-OS Single-File Demo</h1>
+<p>Dieses komplette Desktop-System läuft autark in einer einzigen HTML-Datei – ohne Server, Frameworks oder externe Abhängigkeiten.</p>
+<div class="box">
+<strong>Schnellstart:</strong>
+<ul>
+<li><strong>Apps verwalten:</strong> Über <em>Start → Apps verwalten</em> eigenen HTML/JS-Code einfügen oder bestehende Apps bearbeiten.</li>
+<li><strong>Drag &amp; Drop:</strong> Lokale HTML-Dateien direkt auf den Desktop ziehen.</li>
+<li><strong>Terminal:</strong> <code>ls</code>, <code>run Neon Snake</code>, <code>rm Willkommen</code> oder <code>help</code> testen.</li>
+<li><strong>Sandbox:</strong> Jede App läuft isoliert in einem eigenen <code>iframe</code> ohne Zugriff auf den Host-Speicher.</li>
+</ul>
+</div>
+</body></html>`
+            },
+            {
+                id: 'demo_calc',
+                name: 'Taschenrechner',
+                icon: '🧮',
+                code: `<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="UTF-8"><style>
+*{box-sizing:border-box}
+body{margin:0;background:#0a0a0a;color:#fff;font-family:monospace;display:flex;flex-direction:column;height:100vh;padding:12px}
+#disp{background:#141414;border:1px solid #333;color:#00ff88;font-size:26px;padding:14px;text-align:right;border-radius:6px;margin-bottom:10px;overflow:hidden}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1}
+button{background:#1c1c1c;color:#eee;border:1px solid #333;border-radius:6px;font-size:18px;font-family:monospace;cursor:pointer}
+button:hover{background:#2a2a2a;border-color:#00ff88}
+button.op{color:#00ff88}
+button.eq{background:#00ff88;color:#000;font-weight:bold}
+</style></head>
+<body>
+<div id="disp">0</div>
+<div class="grid">
+<button onclick="clr()">C</button><button class="op" onclick="add('(')">(</button><button class="op" onclick="add(')')">)</button><button class="op" onclick="add('/')">÷</button>
+<button onclick="add('7')">7</button><button onclick="add('8')">8</button><button onclick="add('9')">9</button><button class="op" onclick="add('*')">×</button>
+<button onclick="add('4')">4</button><button onclick="add('5')">5</button><button onclick="add('6')">6</button><button class="op" onclick="add('-')">−</button>
+<button onclick="add('1')">1</button><button onclick="add('2')">2</button><button onclick="add('3')">3</button><button class="op" onclick="add('+')">+</button>
+<button onclick="add('0')">0</button><button onclick="add('.')">.</button><button onclick="back()">⌫</button><button class="eq" onclick="calc()">=</button>
+</div>
+<script>
+let expr='';
+const d=document.getElementById('disp');
+function add(v){expr+=v;d.textContent=expr;}
+function clr(){expr='';d.textContent='0';}
+function back(){expr=expr.slice(0,-1);d.textContent=expr||'0';}
+function calc(){
+  try{
+    if(!/^[0-9+\\-*/().\\s]+$/.test(expr))throw 0;
+    const res=Function('"use strict";return('+expr+')')();
+    expr=String(Number.isFinite(res)?+res.toFixed(10):'Fehler');
+    d.textContent=expr;
+  }catch(_){d.textContent='Fehler';expr='';}
+}
+<\/script>
+</body></html>`
+            },
+            {
+                id: 'demo_snake',
+                name: 'Neon Snake',
+                icon: '🐍',
+                code: `<!DOCTYPE html>
+<html lang="de">
+<head><meta charset="UTF-8"><style>
+body{margin:0;background:#050505;color:#00ff88;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}
+canvas{border:2px solid #00ff88;background:#0c0c0c;box-shadow:0 0 18px rgba(0,255,136,0.2)}
+.bar{display:flex;gap:16px;align-items:center;margin-bottom:10px;font-size:14px}
+button{background:#00ff88;color:#000;border:none;padding:5px 12px;border-radius:4px;font-weight:bold;cursor:pointer;font-family:monospace}
+</style></head>
+<body>
+<div class="bar"><span>Score: <strong id="sc">0</strong></span><span>Steuerung: Pfeiltasten / WASD</span><button onclick="reset()">Neustart</button></div>
+<canvas id="c" width="360" height="360"></canvas>
+<script>
+const c=document.getElementById('c'),ctx=c.getContext('2d'),g=18,n=20;
+let snake,dir,nextDir,food,score,over;
+function spawn(){food={x:Math.floor(Math.random()*n),y:Math.floor(Math.random()*n)};}
+function reset(){snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dir={x:1,y:0};nextDir=dir;score=0;over=false;document.getElementById('sc').textContent=0;spawn();}
+document.addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if((k==='arrowup'||k==='w')&&dir.y===0)nextDir={x:0,y:-1};
+  if((k==='arrowdown'||k==='s')&&dir.y===0)nextDir={x:0,y:1};
+  if((k==='arrowleft'||k==='a')&&dir.x===0)nextDir={x:-1,y:0};
+  if((k==='arrowright'||k==='d')&&dir.x===0)nextDir={x:1,y:0};
+});
+function tick(){
+  if(!over){
+    dir=nextDir;
+    const head={x:(snake[0].x+dir.x+n)%n,y:(snake[0].y+dir.y+n)%n};
+    if(snake.some(s=>s.x===head.x&&s.y===head.y)){over=true;}
+    else{
+      snake.unshift(head);
+      if(head.x===food.x&&head.y===food.y){score+=10;document.getElementById('sc').textContent=score;spawn();}
+      else snake.pop();
+    }
+  }
+  ctx.fillStyle='#0c0c0c';ctx.fillRect(0,0,360,360);
+  ctx.fillStyle='#ff3366';ctx.fillRect(food.x*g+2,food.y*g+2,g-4,g-4);
+  snake.forEach((s,i)=>{ctx.fillStyle=i===0?'#00ff88':'#00aa55';ctx.fillRect(s.x*g+1,s.y*g+1,g-2,g-2);});
+  if(over){ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(0,0,360,360);ctx.fillStyle='#fff';ctx.font='bold 20px monospace';ctx.textAlign='center';ctx.fillText('GAME OVER',180,185);}
+}
+reset();setInterval(tick,110);
+<\/script>
+</body></html>`
+            }
+        ];
+
+        // ==========================================
+        // 🧠 KERNEL API & LOCAL STORAGE
+        // ==========================================
+        let zIndexCounter = 100;
+        const CONFIG_FILE = 'sys_config.json';
+        const APPS_FILE = 'webos_apps.json';
+        const APP_FILE_PREFIX = 'webos_app_';
+        let installedApps = [];
+
+        window.OS = {
+            commands: {},
+            config: {
+                iconSize: 85,
+                accentColor: '#00ff88',
+                wallpaper: 'radial-gradient(circle at center, #111827 0%, #030712 100%)'
+            },
+
+            storagePrefix: 'webos_file_',
+
+            async secureStorage() {
+                this.checkStorage();
+            },
+
+            checkStorage() {
+                try {
+                    const testKey = this.storagePrefix + '__test__';
+                    localStorage.setItem(testKey, '1');
+                    localStorage.removeItem(testKey);
+                    return true;
+                } catch (e) {
+                    throw new Error('Der Browser erlaubt keinen lokalen Speicher: ' + e.message);
+                }
+            },
+
+            async saveFile(name, blobOrString) {
+                let record;
+                if (blobOrString instanceof Blob) {
+                    const dataUrl = await new Promise((resolve, reject) => {
+                        const reader = new FileReader();
+                        reader.onload = () => resolve(reader.result);
+                        reader.onerror = () => reject(reader.error || new Error('Datei konnte nicht gelesen werden.'));
+                        reader.readAsDataURL(blobOrString);
+                    });
+                    record = JSON.stringify({ type: 'blob', data: dataUrl, mime: blobOrString.type || 'application/octet-stream' });
+                } else {
+                    record = JSON.stringify({ type: 'text', data: String(blobOrString) });
+                }
+                try {
+                    localStorage.setItem(this.storagePrefix + name, record);
+                } catch (e) {
+                    if (e && (e.name === 'QuotaExceededError' || e.name === 'NS_ERROR_DOM_QUOTA_REACHED')) {
+                        throw new Error('Der Local-Storage-Speicher ist voll. Große Dateien bitte nicht hier ablegen; exportiere Apps als JSON oder lagere große Inhalte extern aus.');
+                    }
+                    throw e;
+                }
+            },
+
+            async readFile(name) {
+                const raw = localStorage.getItem(this.storagePrefix + name);
+                if (raw === null) throw new Error('Datei nicht gefunden: ' + name);
+                const record = JSON.parse(raw);
+                if (record.type === 'blob') {
+                    const response = await fetch(record.data);
+                    return await response.text();
+                }
+                return String(record.data ?? '');
+            },
+
+            async getFileBlob(name) {
+                const raw = localStorage.getItem(this.storagePrefix + name);
+                if (raw === null) throw new Error('Datei nicht gefunden: ' + name);
+                const record = JSON.parse(raw);
+                if (record.type === 'blob') {
+                    const response = await fetch(record.data);
+                    return await response.blob();
+                }
+                return new Blob([String(record.data ?? '')], { type: 'text/plain' });
+            },
+
+            async deleteFile(name) {
+                localStorage.removeItem(this.storagePrefix + name);
+            },
+
+            listFiles() {
+                const names = [];
+                for (let i = 0; i < localStorage.length; i++) {
+                    const key = localStorage.key(i);
+                    if (key && key.startsWith(this.storagePrefix)) {
+                        names.push(key.slice(this.storagePrefix.length));
+                    }
+                }
+                return names;
+            },
+
+            applyConfig() {
+                const root = document.documentElement;
+                root.style.setProperty('--icon-size', `${this.config.iconSize}px`);
+                root.style.setProperty('--icon-font-size', `${Math.round(this.config.iconSize * 0.42)}px`);
+                root.style.setProperty('--accent-color', this.config.accentColor);
+                root.style.setProperty('--bg-wallpaper', this.config.wallpaper);
+            },
+
+            async saveConfig() {
+                this.applyConfig();
+                await this.saveFile(CONFIG_FILE, JSON.stringify(this.config));
+            },
+
+            async loadConfig() {
+                try {
+                    const raw = await this.readFile(CONFIG_FILE);
+                    this.config = { ...this.config, ...JSON.parse(raw) };
+                } catch (e) {
+                    await this.saveConfig();
+                }
+                this.applyConfig();
+            },
+
+            registerCommand(name, callback, description = '') {
+                this.commands[name.toLowerCase()] = { callback, description };
+            }
+        };
+
+        // ==========================================
+        // 🚀 BOOT & SYSTEM LOADER
+        // ==========================================
+        document.getElementById('bootBtn').addEventListener('click', async () => {
+            if (document.documentElement.requestFullscreen) {
+                document.documentElement.requestFullscreen().catch(() => {});
+            }
+            document.getElementById('bootScreen').style.display = 'none';
+            await OS.secureStorage();
+            await OS.loadConfig();
+            await loadInstalledApps();
+            await refreshDesktop();
+        });
+
+        setInterval(() => {
+            document.getElementById('clock').innerText = new Date().toLocaleTimeString('de-DE');
+        }, 1000);
+
+        function toggleStartMenu() {
+            const menu = document.getElementById('startMenu');
+            menu.style.display = menu.style.display === 'block' ? 'none' : 'block';
+        }
+        document.getElementById('desktop').addEventListener('click', () => document.getElementById('startMenu').style.display = 'none');
+
+        // ==========================================
+        // 📥 DRAG & DROP ON DESKTOP (SPEICHERN)
+        // ==========================================
+        const desktop = document.getElementById('desktop');
+        desktop.addEventListener('dragover', (e) => { e.preventDefault(); desktop.classList.add('drag-over'); });
+        desktop.addEventListener('dragleave', () => desktop.classList.remove('drag-over'));
+        desktop.addEventListener('drop', async (e) => {
+            e.preventDefault();
+            desktop.classList.remove('drag-over');
+            const file = e.dataTransfer.files[0];
+            if (!file) return;
+
+            try {
+                await OS.saveFile(file.name, file);
+                await refreshDesktop();
+            } catch (err) {
+                alert('❌ ' + err.message);
+            }
+        });
+
+        // ==========================================
+        // 🖼️ DESKTOP ICONS RENDERN
+        // ==========================================
+        async function refreshDesktop() {
+            desktop.innerHTML = '';
+
+            createDesktopIcon('Einstellungen', SVGS.settings, () => openSettingsWindow());
+            createDesktopIcon('Terminal', SVGS.terminal, () => openTerminalWindow());
+
+            for (const app of installedApps) {
+                createDesktopIcon(app.name, app.icon || '🧩', () => openInstalledApp(app.id));
+            }
+
+            for (const fileName of OS.listFiles()) {
+                if (fileName === CONFIG_FILE || fileName === APPS_FILE || fileName.startsWith(APP_FILE_PREFIX)) continue;
+                const isVideo = /\.(mp4|webm|mkv)$/i.test(fileName);
+                const iconSvg = isVideo ? SVGS.video : SVGS.file;
+                createDesktopIcon(fileName, iconSvg, async () => {
+                    if (isVideo) openVideoPlayer(fileName);
+                    else openAppWindow(fileName, await OS.readFile(fileName));
+                }, fileName);
+            }
+        }
+
+        function createDesktopIcon(title, iconVisual, onDblClick, fileNameToDelete = null) {
+            const icon = document.createElement('div');
+            icon.className = 'icon';
+            const image = document.createElement('div');
+            image.className = 'icon-img';
+            if (typeof iconVisual === 'string' && iconVisual.trim().startsWith('<svg')) image.innerHTML = iconVisual;
+            else { image.textContent = iconVisual || '🧩'; image.style.fontSize = '34px'; image.style.lineHeight = '36px'; image.style.fill = 'none'; }
+            const label = document.createElement('span');
+            label.className = 'icon-label';
+            label.textContent = title;
+            icon.append(image, label);
+            icon.ondblclick = onDblClick;
+            if (fileNameToDelete) icon.oncontextmenu = async (e) => {
+                e.preventDefault();
+                if (confirm(`Datei "${fileNameToDelete}" unwiderruflich löschen?`)) {
+                    await OS.deleteFile(fileNameToDelete);
+                    await refreshDesktop();
+                }
+            };
+            desktop.appendChild(icon);
+        }
+
+        // ==========================================
+        // 🧩 APP-MANAGER: HTML-APPS ANLEGEN & VERWALTEN
+        // ==========================================
+        async function loadInstalledApps() {
+            try {
+                installedApps = JSON.parse(await OS.readFile(APPS_FILE));
+                if (!Array.isArray(installedApps)) installedApps = [];
+            } catch (_) {
+                installedApps = [];
+                for (const demo of DEFAULT_DEMO_APPS) {
+                    await OS.saveFile(APP_FILE_PREFIX + demo.id + '.html', demo.code);
+                    installedApps.push({ id: demo.id, name: demo.name, icon: demo.icon });
+                }
+                await saveInstalledApps();
+            }
+        }
+
+        async function saveInstalledApps() {
+            await OS.saveFile(APPS_FILE, JSON.stringify(installedApps, null, 2));
+        }
+
+        async function openInstalledApp(id) {
+            const app = installedApps.find(item => item.id === id);
+            if (!app) return;
+            try { openAppWindow(app.name, await OS.readFile(APP_FILE_PREFIX + id + '.html')); }
+            catch (e) { alert('App konnte nicht geladen werden: ' + e.message); }
+        }
+
+        function openAppManager(editId = null) {
+            const editing = installedApps.find(app => app.id === editId);
+            const panel = document.createElement('div');
+            panel.className = 'manager-content';
+            panel.innerHTML = `
+                <div class="manager-note">Füge eine HTML-Datei oder einen vollständigen HTML-Code ein. Nach dem Speichern erscheint die Anwendung als Symbol auf dem Desktop. Apps werden lokal im Browser-Speicher gespeichert. Große Dateien sind wegen des begrenzten Speicherplatzes nicht geeignet.</div>
+                <label for="app-name">Name der Anwendung</label>
+                <input id="app-name" maxlength="48" placeholder="z. B. Notizblock">
+                <label for="app-icon">Desktop-Symbol (Emoji)</label>
+                <input id="app-icon" maxlength="8" placeholder="🧩">
+                <label for="app-code">HTML-Code</label>
+                <textarea id="app-code" spellcheck="false" placeholder="<!doctype html> ..."></textarea>
+                <div class="manager-actions">
+                    <button class="primary" id="app-save">💾 Anwendung speichern</button>
+                    <button id="app-new">＋ Neu</button>
+                    <button id="app-export">⬇ Export</button>
+                    <button id="app-import">⬆ Import</button>
+                    <input id="app-import-file" type="file" accept="application/json,.json" hidden>
+                </div>
+                <div class="manager-note">Sicherheit: Apps laufen in einem isolierten iframe. Sie erhalten keinen direkten Zugriff auf den Web-OS-Speicher oder die übergeordnete Oberfläche. Eine App kann trotzdem selbst Netzwerkverbindungen aufbauen, wenn ihr Code das vorsieht.</div>
+                <strong>Installierte Anwendungen</strong>
+                <div class="app-list" id="app-list"></div>`;
+
+            const nameInput = panel.querySelector('#app-name');
+            const iconInput = panel.querySelector('#app-icon');
+            const codeInput = panel.querySelector('#app-code');
+            const list = panel.querySelector('#app-list');
+            const resetForm = () => { nameInput.value = ''; iconInput.value = '🧩'; codeInput.value = ''; panel.dataset.editId = ''; };
+            const fillForm = async (app) => {
+                nameInput.value = app.name; iconInput.value = app.icon || '🧩';
+                codeInput.value = await OS.readFile(APP_FILE_PREFIX + app.id + '.html');
+                panel.dataset.editId = app.id;
+                nameInput.focus();
+            };
+            const renderList = () => {
+                list.replaceChildren();
+                if (!installedApps.length) { list.textContent = 'Noch keine eigenen Apps angelegt.'; return; }
+                installedApps.forEach(app => {
+                    const row = document.createElement('div'); row.className = 'app-row';
+                    const ico = document.createElement('span'); ico.className = 'app-row-icon'; ico.textContent = app.icon || '🧩';
+                    const label = document.createElement('span'); label.className = 'app-row-name'; label.textContent = app.name;
+                    const edit = document.createElement('button'); edit.textContent = 'Bearbeiten'; edit.onclick = () => fillForm(app);
+                    const del = document.createElement('button'); del.textContent = 'Löschen'; del.onclick = async () => {
+                        if (!confirm(`Anwendung "${app.name}" löschen?`)) return;
+                        installedApps = installedApps.filter(item => item.id !== app.id);
+                        try { await OS.deleteFile(APP_FILE_PREFIX + app.id + '.html'); } catch (_) {}
+                        await saveInstalledApps(); resetForm(); renderList(); await refreshDesktop();
+                    };
+                    row.append(ico, label, edit, del); list.appendChild(row);
+                });
+            };
+
+            panel.querySelector('#app-save').onclick = async () => {
+                const name = nameInput.value.trim(); const code = codeInput.value;
+                if (!name || !code.trim()) { alert('Bitte einen Namen und HTML-Code eingeben.'); return; }
+                const id = panel.dataset.editId || ('app_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
+                const app = { id, name, icon: iconInput.value.trim() || '🧩' };
+                try {
+                    await OS.saveFile(APP_FILE_PREFIX + id + '.html', code);
+                    const index = installedApps.findIndex(item => item.id === id);
+                    if (index >= 0) installedApps[index] = app; else installedApps.push(app);
+                    await saveInstalledApps(); resetForm(); renderList(); await refreshDesktop();
+                    alert('Anwendung gespeichert. Das Symbol ist jetzt auf dem Desktop.');
+                } catch (e) { alert('Speichern fehlgeschlagen: ' + e.message); }
+            };
+            panel.querySelector('#app-new').onclick = resetForm;
+            panel.querySelector('#app-export').onclick = async () => {
+                try {
+                    const apps = [];
+                    for (const app of installedApps) apps.push({...app, code: await OS.readFile(APP_FILE_PREFIX + app.id + '.html')});
+                    const payload = JSON.stringify({ format:'webos-apps-v1', apps }, null, 2);
+                    const blob = new Blob([payload], {type:'application/json'}); const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a'); a.href = url; a.download = 'webos-apps.json'; a.click();
+                    setTimeout(() => URL.revokeObjectURL(url), 1000);
+                } catch (e) { alert('Export fehlgeschlagen: ' + e.message); }
+            };
+            const importInput = panel.querySelector('#app-import-file');
+            panel.querySelector('#app-import').onclick = () => importInput.click();
+            importInput.onchange = async () => {
+                const file = importInput.files[0]; if (!file) return;
+                try {
+                    const data = JSON.parse(await file.text());
+                    if (data.format !== 'webos-apps-v1' || !Array.isArray(data.apps)) throw new Error('Ungültiges Web-OS-App-Backup.');
+                    for (const app of data.apps) {
+                        if (!app.name || !app.code) continue;
+                        const id = 'app_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+                        await OS.saveFile(APP_FILE_PREFIX + id + '.html', app.code);
+                        installedApps.push({id, name:String(app.name).slice(0,48), icon:String(app.icon || '🧩').slice(0,8)});
+                    }
+                    await saveInstalledApps(); renderList(); await refreshDesktop(); alert('Apps importiert.');
+                } catch (e) { alert('Import fehlgeschlagen: ' + e.message); }
+                importInput.value = '';
+            };
+            if (editing) fillForm(editing); else resetForm();
+            renderList();
+            createWindow('Apps verwalten', panel, 760, 690);
+        }
+
+        // ==========================================
+        // 🪟 WINDOW MANAGER (FENSTER STEUERUNG)
+        // ==========================================
+        function createWindow(title, contentElement, width = 600, height = 400) {
+            const win = document.createElement('div');
+            win.className = 'win';
+            win.style.width = width + 'px';
+            win.style.height = height + 'px';
+            win.style.left = Math.max(20, Math.random() * (window.innerWidth - width - 50)) + 'px';
+            win.style.top = Math.max(20, Math.random() * (window.innerHeight - height - 100)) + 'px';
+            win.style.zIndex = ++zIndexCounter;
+
+            const header = document.createElement('div');
+            header.className = 'win-header';
+            const headerTitle = document.createElement('span');
+            headerTitle.textContent = title;
+            const closeButton = document.createElement('button');
+            closeButton.className = 'win-close';
+            closeButton.textContent = '✖';
+            header.append(headerTitle, closeButton);
+
+            const body = document.createElement('div');
+            body.className = 'win-body';
+            body.appendChild(contentElement);
+
+            win.appendChild(header);
+            win.appendChild(body);
+            desktop.appendChild(win);
+
+            const tab = document.createElement('div');
+            tab.className = 'taskbar-tab active';
+            tab.innerText = title;
+            tab.onclick = () => { win.style.zIndex = ++zIndexCounter; };
+            document.getElementById('taskbarApps').appendChild(tab);
+
+            closeButton.onclick = () => { 
+                win.remove(); 
+                tab.remove(); 
+                if(contentElement.tagName === 'VIDEO' && contentElement.src.startsWith('blob:')) {
+                    URL.revokeObjectURL(contentElement.src);
+                }
+            };
+            
+            win.addEventListener('mousedown', () => { win.style.zIndex = ++zIndexCounter; });
+
+            let isDragging = false, offset = { x: 0, y: 0 };
+            header.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                offset.x = e.clientX - win.offsetLeft;
+                offset.y = e.clientY - win.offsetTop;
+            });
+            document.addEventListener('mousemove', (e) => {
+                if (isDragging) {
+                    win.style.left = (e.clientX - offset.x) + 'px';
+                    win.style.top = (e.clientY - offset.y) + 'px';
+                }
+            });
+            document.addEventListener('mouseup', () => isDragging = false);
+
+            return win;
+        }
+
+        // ==========================================
+        // 🚀 APPS & MEDIA PLAYER LOGIK
+        // ==========================================
+        function openAppWindow(title, code) {
+            const iframe = document.createElement('iframe');
+            iframe.className = 'win-iframe';
+            iframe.setAttribute('sandbox', 'allow-scripts allow-forms allow-downloads');
+            iframe.setAttribute('referrerpolicy', 'no-referrer');
+            iframe.srcdoc = code;
+            createWindow(title, iframe, 800, 600);
+        }
+
+        async function openVideoPlayer(fileName) {
+            try {
+                const fileBlob = await OS.getFileBlob(fileName);
+                const videoUrl = URL.createObjectURL(fileBlob);
+
+                const videoElement = document.createElement('video');
+                videoElement.src = videoUrl;
+                videoElement.controls = true;
+                videoElement.autoplay = true;
+                videoElement.style.width = '100%';
+                videoElement.style.height = '100%';
+                videoElement.style.background = '#000';
+                videoElement.style.objectFit = 'contain';
+
+                createWindow(`🎬 Player: ${fileName}`, videoElement, 720, 480);
+            } catch (e) {
+                alert(`❌ Konnte Video "${fileName}" nicht laden: ${e.message}`);
+            }
+        }
+
+        // ==========================================
+        // ⚙️ EINSTELLUNGEN FENSTER
+        // ==========================================
+        function openSettingsWindow() {
+            const form = document.createElement('div');
+            form.className = 'settings-content';
+            form.innerHTML = `
+                <div class="settings-group">
+                    <label>Hintergrundbild / Verlauf</label>
+                    <select id="set-bg">
+                        <option value="radial-gradient(circle at center, #111827 0%, #030712 100%)">Deep Space (Standard)</option>
+                        <option value="linear-gradient(135deg, #0f2027, #203a43, #2c5364)">Midnight Cyan</option>
+                        <option value="#050505">Pur Schwarz</option>
+                    </select>
+                </div>
+                <div class="settings-group">
+                    <label>Symbolgröße (<span id="icon-val">${OS.config.iconSize}</span>px)</label>
+                    <input type="range" id="set-iconsize" min="60" max="130" value="${OS.config.iconSize}">
+                </div>
+                <div class="settings-group">
+                    <label>System-Akzentfarbe</label>
+                    <select id="set-accent">
+                        <option value="#00ff88" ${OS.config.accentColor === '#00ff88' ? 'selected' : ''}>Matrix Grün</option>
+                        <option value="#0088ff" ${OS.config.accentColor === '#0088ff' ? 'selected' : ''}>Cyber Blau</option>
+                        <option value="#ffaa00" ${OS.config.accentColor === '#ffaa00' ? 'selected' : ''}>Neon Orange</option>
+                    </select>
+                </div>
+                <button class="settings-btn" id="save-settings-btn">💾 Einstellungen Speichern</button>
+            `;
+
+            const bgSelect = form.querySelector('#set-bg');
+            const iconRange = form.querySelector('#set-iconsize');
+            const iconVal = form.querySelector('#icon-val');
+            const accentSelect = form.querySelector('#set-accent');
+
+            iconRange.oninput = () => iconVal.innerText = iconRange.value;
+
+            form.querySelector('#save-settings-btn').onclick = async () => {
+                OS.config.wallpaper = bgSelect.value;
+                OS.config.iconSize = parseInt(iconRange.value);
+                OS.config.accentColor = accentSelect.value;
+
+                await OS.saveConfig();
+                await refreshDesktop();
+                
+                form.parentElement.parentElement.querySelector('.win-close').click();
+            };
+
+            createWindow('System-Einstellungen', form, 350, 360);
+        }
+
+        // ==========================================
+        // 📟 TERMINAL FENSTER
+        // ==========================================
+        function openTerminalWindow() {
+            const container = document.createElement('div');
+            container.className = 'term-container';
+            container.innerHTML = `
+                <div class="term-output">Web-OS Terminal v3.0.\nTippe 'help' für verfügbare Befehle.\n----------------------------------------\n</div>
+                <div class="term-line">
+                    <span class="term-prompt">root@webos:~#</span>
+                    <input type="text" class="term-input" autocomplete="off" spellcheck="false">
+                </div>
+            `;
+
+            const output = container.querySelector('.term-output');
+            const input = container.querySelector('.term-input');
+
+            container.addEventListener('click', () => input.focus());
+
+            input.addEventListener('keydown', async (e) => {
+                if (e.key === 'Enter') {
+                    const cmdText = input.value.trim();
+                    if (!cmdText) return;
+
+                    output.innerText += `root@webos:~# ${cmdText}\n`;
+                    input.value = '';
+
+                    const parts = cmdText.split(' ');
+                    const cmdName = parts[0].toLowerCase();
+                    const args = parts.slice(1);
+
+                    if (OS.commands[cmdName]) {
+                        const result = await OS.commands[cmdName].callback(args, output);
+                        if (result) output.innerText += `${result}\n`;
+                    } else {
+                        output.innerText += `❌ Befehl '${cmdName}' nicht gefunden. Tippe 'help'.\n`;
+                    }
+
+                    output.innerText += `\n`;
+                    container.scrollTop = container.scrollHeight;
+                }
+            });
+
+            createWindow('Terminal', container, 600, 380);
+            setTimeout(() => input.focus(), 100);
+        }
+
+        // ==========================================
+        // ⚡ TERMINAL BEFEHLE REGISTRIEREN
+        // ==========================================
+        OS.registerCommand('help', () => {
+            let text = "Verfügbare Befehle:\n";
+            for (let cmd in OS.commands) {
+                text += `  - ${cmd.padEnd(12)} : ${OS.commands[cmd].description}\n`;
+            }
+            return text;
+        }, 'Zeigt alle registrierten Befehle an');
+
+        OS.registerCommand('cls', (args, outputElement) => {
+            outputElement.innerText = '';
+            return '';
+        }, 'Löscht die Bildschirmausgabe');
+
+        OS.registerCommand('apps', () => {
+            openAppManager();
+            return '🧩 App-Manager geöffnet.';
+        }, 'Öffnet den Manager für eigene HTML-Anwendungen');
+
+        OS.registerCommand('settings', () => {
+            openSettingsWindow();
+            return '⚙️ Einstellungen geöffnet.';
+        }, 'Öffnet das System-Einstellungsfenster');
+
+        OS.registerCommand('ls', async () => {
+            let out = "";
+            if (installedApps.length > 0) {
+                out += "Installierte Apps:\n";
+                for (const app of installedApps) {
+                    out += `  ${app.icon || '🧩'} ${app.name}\n`;
+                }
+            }
+            const files = OS.listFiles().filter(n => n !== CONFIG_FILE && n !== APPS_FILE && !n.startsWith(APP_FILE_PREFIX));
+            if (files.length > 0) {
+                out += "Abgelegte Dateien:\n";
+                for (const name of files) {
+                    out += `  📄 ${name}\n`;
+                }
+            }
+            return out || "Keine Apps oder Dateien gefunden.";
+        }, 'Listet alle installierten Apps und abgelegten Dateien auf');
+
+        OS.registerCommand('run', async (args) => {
+            const query = args.join(' ').trim();
+            if (!query) return "❌ Bitte App- oder Dateinamen angeben (z.B. run Neon Snake).";
+
+            const app = installedApps.find(a => a.name.toLowerCase() === query.toLowerCase());
+            if (app) {
+                await openInstalledApp(app.id);
+                return `🚀 App "${app.name}" gestartet!`;
+            }
+
+            try {
+                if (/\.(mp4|webm|mkv)$/i.test(query)) {
+                    openVideoPlayer(query);
+                    return `🎬 Videoplayer für "${query}" gestartet.`;
+                } else {
+                    const code = await OS.readFile(query);
+                    openAppWindow(query, code);
+                    return `🚀 Datei "${query}" gestartet!`;
+                }
+            } catch (e) {
+                return `❌ "${query}" nicht gefunden.`;
+            }
+        }, 'Startet eine installierte App oder abgelegte Datei');
+
+        OS.registerCommand('rm', async (args) => {
+            const query = args.join(' ').trim();
+            if (!query) return "❌ Bitte App- oder Dateinamen angeben (z.B. rm Neon Snake).";
+
+            const appIdx = installedApps.findIndex(a => a.name.toLowerCase() === query.toLowerCase());
+            if (appIdx >= 0) {
+                const removed = installedApps.splice(appIdx, 1)[0];
+                try { await OS.deleteFile(APP_FILE_PREFIX + removed.id + '.html'); } catch (_) {}
+                await saveInstalledApps();
+                await refreshDesktop();
+                return `🗑️ App "${removed.name}" gelöscht.`;
+            }
+
+            try {
+                await OS.deleteFile(query);
+                await refreshDesktop();
+                return `🗑️ Datei "${query}" unwiderruflich gelöscht.`;
+            } catch (e) {
+                return `❌ Fehler: Konnte "${query}" nicht löschen.`;
+            }
+        }, 'Löscht eine App oder Datei aus dem lokalen Browser-Speicher');
+
+    </script>
+</body>
+</html>

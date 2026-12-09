@@ -1,6 +1,6 @@
 # Web-OS
 
-**Web-OS** is a browser-based desktop environment for running HTML/JS apps, mini-games, and local files – all within a single file.  
+**Web-OS** is a browser-based desktop environment for running HTML/JS apps, mini-games, media, and local files – all within a single file.  
 
 [👉 Start now](https://99fk.github.io/Web-OS/)
 
@@ -9,20 +9,21 @@
 <img width="49%" alt="Cover" src="https://github.com/user-attachments/assets/9e5dc593-e012-4cdc-8937-fd23899e1cc9" />
 <img width="49%" alt="App-Manager" src="https://github.com/user-attachments/assets/5cf8e45e-aec3-4d3c-99ed-b5eec2a73112" />
 
-
 ---
 
 ## ✅ Features
 
-- Full-featured window manager: drag, 8-direction resize, step-scale (`−`/`+`), minimize, and maximize windows with taskbar, live clock, and start menu
-- Portable Full-HTML Export & Import: save the entire Web-OS—including all installed apps, files, and settings—into a single self-contained `.html` file and free up browser `localStorage` anytime 📦
-- Built-in App Manager & IPFS CID Launcher: create, edit, and organize custom HTML/JS apps or pin local IPFS apps (`127.0.0.1:8080/ipfs/{CID}`) directly to the desktop 🌐
-- Isolated iframe sandbox (`allow-scripts allow-forms allow-downloads`) for safe app execution without host storage access
-- Import files directly onto the desktop via drag & drop or restore `.html` / `.json` backups 💾
-- Interactive terminal (`ls`, `run`, `rm`, `ipfs`, `open`, `export`, `clearstorage`, `apps`, `settings`, `cls`, `help`)
-- Multi-language UI (EN, DE, ES, FR, TR — defaulting to English) with optional fullscreen startup & customizable desktop (wallpapers, accent colors, icon sizes)
-- Pre-installed demo apps (Welcome, Calculator, Neon Snake) & native video/media playback
-- Single-file, zero-dependency architecture — 100% offline and private
+- **Full-featured window manager:** Drag, 8-direction resize, step-scale (`−`/`+`), minimize, and maximize windows with automatic per-app window size memory
+- **Desktop folders & taskbar pinning:** Create folders, organize apps and files via drag & drop or context menus, and pin favorites to the taskbar quick-launch bar 📁
+- **Start menu & quick links:** Cascading Apps & Folders submenu, live clock, built-in Support dialog, and direct links to Gemini, ChatGPT, and IPFS
+- **Portable Full-HTML Export & Import:** Save the entire Web-OS—including all installed apps, folders, files, and settings—into a single self-contained `.html` file and free up browser `localStorage` anytime 📦
+- **Built-in App Manager & IPFS CID Launcher:** Create, edit, and organize custom HTML/JS apps or pin local IPFS apps (`http://127.0.0.1:8080/ipfs/{CID}`) directly to the desktop 🌐
+- **Isolated iframe sandbox:** Runs apps safely (`allow-scripts allow-forms allow-downloads`) with disabled inner context menus and no direct access to host storage
+- **Drag & drop file import:** Drop files directly onto the desktop or restore full `.html` snapshots and `.json` backups 💾
+- **Interactive terminal:** `ls`, `run`, `rm`, `mkdir`, `ipfs`, `open` (`--win`), `export`, `clearstorage`, `apps`, `settings`, `support`, `cls`, `help`
+- **Multi-language UI:** Supports **EN, DE, ES, FR, TR** (defaulting to English) with optional fullscreen startup and customizable wallpapers, accent colors, and icon sizes
+- **Pre-installed apps & media playback:** Includes *Welcome*, *Calculator*, *Neon Snake*, and a *Web-VLC Media Player* (supporting local files, playlists, speed control, keyboard shortcuts, and IPFS CID / URL streaming)
+- **Single-file, zero-dependency architecture:** 100% offline-capable, private, and licensed under GPL-3.0
 
 ---
 
@@ -30,7 +31,7 @@
 
 1. **Download:** [index.html](https://99fk.github.io/Web-OS/)
 2. **Open:** In any modern browser (`file://` or via GitHub Pages)
-3. **Manage apps & files:** Launch, create, edit, export, import
+3. **Manage apps & files:** Launch, organize into folders, create, edit, export, and import
 
 ---
 
@@ -53,8 +54,9 @@ The developer assumes no liability for any data loss or misuse.
 
 ---
 
-## ❤️ Credits
+## 💜 Support
 
-Created with contributions from **[Google Gemini](https://gemini.google.com)** and **[OpenAI ChatGPT](https://chatgpt.com)**.
+**Web-OS** is free open-source software built purely for fun. If you enjoy using it and want to support future updates, Monero (`XMR`) donations are appreciated:
 
-Enjoy your ultimate offline desktop! 🚀
+```text
+41uDMZeLdd3ES1LaDePxwVM8jJDisM79q6ftr3ZFwauyU8k8ZUayrdhfn686v66UFHiy8qR1RJqveN7tEc74CrWwLgswGdo

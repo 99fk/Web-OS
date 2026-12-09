@@ -6,8 +6,7 @@
 
 ---
 
-<img width="49%" alt="Cover" src="https://github.com/user-attachments/assets/9e5dc593-e012-4cdc-8937-fd23899e1cc9" />
-<img width="49%" alt="App-Manager" src="https://github.com/user-attachments/assets/5cf8e45e-aec3-4d3c-99ed-b5eec2a73112" />
+<img width="1344" height="756" alt="fcb0b9ec-6eea-4bda-b708-f1b89d11385f" src="https://github.com/user-attachments/assets/8e9e0abc-4721-4ede-b8b5-1bf095c25f92" />
 
 ---
 

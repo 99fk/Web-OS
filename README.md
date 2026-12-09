@@ -7,20 +7,22 @@
 ---
 
 <img width="49%" alt="Cover" src="https://github.com/user-attachments/assets/9e5dc593-e012-4cdc-8937-fd23899e1cc9" />
+<img width="49%" alt="App-Manager" src="https://github.com/user-attachments/assets/5cf8e45e-aec3-4d3c-99ed-b5eec2a73112" />
+
 
 ---
 
 ## ✅ Features
 
-- Draggable window manager with taskbar, live clock, and start menu
-- Built-in App Manager to create, edit, and organize custom HTML/JS apps
-- Isolated `iframe` sandbox for safe app execution without host storage access
-- Export & import installed apps as JSON backups 📤
-- Import files directly onto the desktop via drag & drop 💾
-- Interactive terminal (`ls`, `run`, `rm`, `apps`, `settings`, `cls`, `help`)
-- Customizable desktop (wallpapers, accent colors, icon sizes)
-- Pre-installed demo apps (Welcome, Calculator, Neon Snake) & native media playback
-- Fully offline, 100% privacy
+- Full-featured window manager: drag, 8-direction resize, step-scale (`−`/`+`), minimize, and maximize windows with taskbar, live clock, and start menu
+- Portable Full-HTML Export & Import: save the entire Web-OS—including all installed apps, files, and settings—into a single self-contained `.html` file and free up browser `localStorage` anytime 📦
+- Built-in App Manager & IPFS CID Launcher: create, edit, and organize custom HTML/JS apps or pin local IPFS apps (`127.0.0.1:8080/ipfs/{CID}`) directly to the desktop 🌐
+- Isolated iframe sandbox (`allow-scripts allow-forms allow-downloads`) for safe app execution without host storage access
+- Import files directly onto the desktop via drag & drop or restore `.html` / `.json` backups 💾
+- Interactive terminal (`ls`, `run`, `rm`, `ipfs`, `open`, `export`, `clearstorage`, `apps`, `settings`, `cls`, `help`)
+- Multi-language UI (EN, DE, ES, FR, TR — defaulting to English) with optional fullscreen startup & customizable desktop (wallpapers, accent colors, icon sizes)
+- Pre-installed demo apps (Welcome, Calculator, Neon Snake) & native video/media playback
+- Single-file, zero-dependency architecture — 100% offline and private
 
 ---
 

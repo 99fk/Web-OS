@@ -113,7 +113,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
         /* 🖱️ CUSTOM CONTEXT MENU */
         .webos-ctx-menu {
-            position: fixed; z-index: 1000000; min-width: 205px; background: #181818;
+            position: fixed; z-index: 1000000; min-width: 215px; background: #181818;
             border: 1px solid #383838; border-radius: 8px; padding: 6px;
             box-shadow: 0 8px 24px rgba(0,0,0,0.85); display: none;
         }
@@ -125,6 +125,45 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
         .ctx-item.danger { color: #ff8888; }
         .ctx-item.danger:hover { background: #331818; color: #ff5555; }
         .ctx-sep { height: 1px; background: #2c2c2c; margin: 4px 2px; }
+
+        /* 🔍 QUICK LAUNCHER (SPOTLIGHT OVERLAY) */
+        #quickLauncher {
+            position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62); z-index: 1000001;
+            display: none; align-items: flex-start; justify-content: center; padding-top: 12vh;
+        }
+        #quickLauncher.visible { display: flex; }
+        .ql-box {
+            width: min(560px, 92vw); background: #14171f; border: 1px solid #343c4e;
+            border-radius: 10px; box-shadow: 0 18px 48px rgba(0, 0, 0, 0.9); overflow: hidden;
+            display: flex; flex-direction: column;
+        }
+        .ql-input-row {
+            display: flex; align-items: center; gap: 10px; padding: 12px 14px;
+            background: #1a1f2b; border-bottom: 1px solid #2b3344;
+        }
+        .ql-input-row span { font-size: 16px; color: var(--accent-color); }
+        #qlInput {
+            flex: 1; background: transparent; border: none; color: #fff; font-size: 15px;
+            outline: none; user-select: text;
+        }
+        .ql-kbd {
+            font-family: monospace; font-size: 11px; color: #888; background: #10131a;
+            border: 1px solid #2e3545; border-radius: 4px; padding: 2px 6px;
+        }
+        .ql-results {
+            max-height: 340px; overflow-y: auto; padding: 6px;
+        }
+        .ql-item {
+            display: flex; align-items: center; gap: 10px; padding: 9px 11px;
+            border-radius: 6px; cursor: pointer; font-size: 13px; color: #e2e8f0;
+        }
+        .ql-item:hover, .ql-item.selected {
+            background: #232a3a; color: var(--accent-color);
+        }
+        .ql-item-icon { width: 22px; text-align: center; font-size: 16px; flex-shrink: 0; }
+        .ql-item-title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 500; }
+        .ql-item-sub { font-size: 11px; color: #8892a6; flex-shrink: 0; }
+        .ql-empty { padding: 18px; text-align: center; color: #778; font-size: 13px; }
 
         /* 🪟 DRAGGABLE & RESIZABLE WINDOWS */
         .win {
@@ -171,6 +210,69 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
         }
         .win-resize-se:hover {
             background: linear-gradient(135deg, transparent 48%, var(--accent-color) 48%, var(--accent-color) 62%, transparent 62%, transparent 74%, var(--accent-color) 74%);
+        }
+
+        /* 📄 BUILT-IN FILE VIEWERS & NOTES */
+        .viewer-wrap {
+            display: flex; flex-direction: column; height: 100%; background: #0d1016; color: #eee;
+        }
+        .viewer-bar {
+            display: flex; align-items: center; justify-content: space-between; gap: 8px;
+            padding: 8px 12px; background: #161a22; border-bottom: 1px solid #2a303d; font-size: 12px; flex-wrap: wrap;
+        }
+        .viewer-bar-group { display: flex; align-items: center; gap: 6px; }
+        .viewer-bar button {
+            background: #232834; color: #eee; border: 1px solid #3c4354; border-radius: 4px;
+            padding: 5px 10px; font-size: 12px; cursor: pointer;
+        }
+        .viewer-bar button:hover { border-color: var(--accent-color); color: var(--accent-color); }
+        .viewer-bar button.primary {
+            background: var(--accent-color); color: #000; border-color: var(--accent-color); font-weight: bold;
+        }
+        .viewer-textarea {
+            flex: 1; width: 100%; background: #0b0e14; color: #e2e8f0; border: none;
+            padding: 14px; font-family: monospace; font-size: 13px; line-height: 1.55;
+            resize: none; outline: none; user-select: text;
+        }
+        .img-stage {
+            flex: 1; overflow: auto; display: flex; align-items: center; justify-content: center;
+            background: #080a0e; padding: 16px;
+        }
+        .img-stage img.fit { max-width: 100%; max-height: 100%; object-fit: contain; }
+        .img-stage img.actual { max-width: none; max-height: none; }
+        .audio-stage {
+            flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center;
+            gap: 16px; padding: 24px; background: #0b0e14;
+        }
+        .audio-stage audio { width: min(460px, 92%); }
+
+        /* 📝 NOTES APP */
+        .notes-layout {
+            display: flex; height: 100%; background: #0d1016; color: #eee;
+        }
+        .notes-sidebar {
+            width: 210px; background: #131720; border-right: 1px solid #283040;
+            display: flex; flex-direction: column; flex-shrink: 0;
+        }
+        .notes-side-top {
+            padding: 8px; border-bottom: 1px solid #242b3a; display: flex; gap: 6px;
+        }
+        .notes-side-top button {
+            flex: 1; background: var(--accent-color); color: #000; border: none; border-radius: 5px;
+            padding: 7px 8px; font-size: 12px; font-weight: bold; cursor: pointer;
+        }
+        .notes-list { flex: 1; overflow-y: auto; }
+        .note-item {
+            padding: 9px 11px; border-bottom: 1px solid #1e2432; cursor: pointer; font-size: 12.5px;
+        }
+        .note-item:hover { background: #1b212e; }
+        .note-item.active { background: #1f2937; color: var(--accent-color); border-left: 3px solid var(--accent-color); }
+        .note-item-title { font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .note-item-date { font-size: 10.5px; color: #7a8599; margin-top: 2px; }
+        .notes-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+        .notes-title-input {
+            background: #161b26; color: #fff; border: none; border-bottom: 1px solid #283040;
+            padding: 10px 14px; font-size: 15px; font-weight: bold; outline: none; user-select: text;
         }
 
         /* ⚙️ SETTINGS FORM STYLES */
@@ -241,7 +343,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
         .term-output { flex: 1; overflow-y: auto; white-space: pre-wrap; word-break: break-word; user-select: text; }
         .term-line { display: flex; margin-top: 5px; }
         .term-prompt { color: #0088ff; margin-right: 8px; font-weight: bold; }
-        .term-input { flex: 1; background: transparent; border: none; color: #fff; font-family: monospace; font-size: 13px; outline: none; }
+        .term-input { flex: 1; background: transparent; border: none; color: #fff; font-family: monospace; font-size: 13px; outline: none; user-select: text; }
 
         /* 📊 TASKBAR & QUICK LAUNCH */
         #taskbar {
@@ -253,6 +355,12 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
             background: var(--accent-color); color: #000; font-weight: bold; border: none;
             padding: 8px 16px; border-radius: 6px; cursor: pointer; font-size: 14px; flex-shrink: 0;
         }
+        #searchTaskBtn {
+            background: #1a1a1a; color: #ccc; border: 1px solid #333; border-radius: 6px;
+            height: 32px; padding: 0 10px; display: inline-flex; align-items: center; gap: 5px;
+            cursor: pointer; font-size: 12px; flex-shrink: 0; transition: 0.12s;
+        }
+        #searchTaskBtn:hover { border-color: var(--accent-color); color: var(--accent-color); }
         #taskbarPinned {
             display: flex; align-items: center; gap: 4px; flex-shrink: 0;
         }
@@ -329,7 +437,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
         .ipfs-box-title {
             font-size: 13px; font-weight: bold; color: var(--accent-color); margin-bottom: 6px; display: flex; align-items: center; gap: 6px;
         }
-        .ipfs-grid { display: grid; grid-template-columns: 1fr 110px; gap: 8px; }
+        .ipfs-grid { display: grid; grid-template-columns: 1fr 90px 1fr; gap: 8px; }
         .manager-grid-2 { display: grid; grid-template-columns: 110px 1fr; gap: 8px; }
         .manager-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 16px; }
         .manager-actions button, .app-row button, .ipfs-box button {
@@ -353,7 +461,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
         .manager-note { color: #aaa; font-size: 12px; line-height: 1.45; margin: 6px 0 12px; }
     </style>
 </head>
-<body>
+<body class="">
 
     <!-- 🚀 Start Overlay -->
     <div id="bootScreen">
@@ -377,6 +485,18 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
     <!-- 🖱️ Custom Context Menu -->
     <div id="webosContextMenu" class="webos-ctx-menu"></div>
 
+    <!-- 🔍 Quick Launcher Overlay (Ctrl+K) -->
+    <div id="quickLauncher" class="">
+        <div class="ql-box">
+            <div class="ql-input-row">
+                <span>🔍</span>
+                <input id="qlInput" type="text" autocomplete="off" spellcheck="false" placeholder="Search apps, folders, files, commands or ipfs &lt;CID&gt;...">
+                <span class="ql-kbd">ESC</span>
+            </div>
+            <div class="ql-results" id="qlResults"></div>
+        </div>
+    </div>
+
     <!-- 📜 Start Menu -->
     <div id="startMenu">
         <div class="menu-item" id="startProgramsItem">
@@ -385,9 +505,9 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
             <span class="menu-arrow">▸</span>
         </div>
         <div class="menu-divider"></div>
-        <div class="menu-item" onclick="openSettingsWindow(); closeStartMenu();">
-            <svg class="menu-icon" viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94Z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"></path></svg>
-            <span id="menuSettingsLabel">Settings</span>
+        <div class="menu-item" onclick="openNotesWindow(); closeStartMenu();">
+            <span style="width:20px;text-align:center">📝</span>
+            <span id="menuNotesLabel">Notes</span>
         </div>
         <div class="menu-item" onclick="openAppManager(); closeStartMenu();">
             <span style="width:20px;text-align:center">🧩</span>
@@ -396,6 +516,10 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
         <div class="menu-item" onclick="openTerminalWindow(); closeStartMenu();">
             <svg class="menu-icon" viewBox="0 0 24 24"><path d="M20,4H4C2.89,4 2,4.89 2,6V18C2,19.1 2.89,20 4,20H20C21.1,20 22,19.1 22,18V6C22,4.89 21.1,4 20,4ZM12,18H4V16H12V18ZM19.29,10.71L15.71,14.29C15.53,14.47 15.28,14.59 15,14.59C14.72,14.59 14.47,14.47 14.29,14.29L12.88,12.88L16.41,9.34L12.88,5.81L14.29,4.4L19.29,9.4C19.68,9.79 19.68,10.32 19.29,10.71Z"></path></svg>
             <span id="menuTerminalLabel">Terminal</span>
+        </div>
+        <div class="menu-item" onclick="openSettingsWindow(); closeStartMenu();">
+            <svg class="menu-icon" viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94Z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"></path></svg>
+            <span id="menuSettingsLabel">Settings</span>
         </div>
         <div class="menu-item" onclick="openSupportWindow(); closeStartMenu();">
             <span style="width:20px;text-align:center">💜</span>
@@ -424,17 +548,18 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
     <!-- 📊 Taskbar -->
     <div id="taskbar">
         <button id="startBtn" onclick="toggleStartMenu()">⚡ Start</button>
+        <button id="searchTaskBtn" onclick="openQuickLauncher()" title="Quick Search (Ctrl+K)">🔍 <span id="searchTaskLabel">Search</span></button>
         <div id="taskbarPinned"></div>
         <div class="taskbar-divider"></div>
         <div id="taskbarApps"></div>
         <div class="taskbar-right">
             <button id="fsToggleBtn" title="Fullscreen" onclick="toggleFullscreen()">⛶</button>
-            <div id="clock">2:26:25 AM</div>
+            <div id="clock">4:36:21 PM</div>
         </div>
     </div>
 
     <!-- 📦 BAKED-IN PORTABLE SNAPSHOT (UPDATED ON HTML EXPORT) -->
-    <script id="webos-embedded-state" type="application/json">{"format":"webos-html-snapshot-v1","exportedAt":"2026-12-09T13:20:00.000Z","files":{"sys_config.json":{"type":"text","data":"{\"lang\":\"en\",\"iconSize\":85,\"accentColor\":\"#00ff88\",\"wallpaper\":\"radial-gradient(circle at center, #111827 0%, #030712 100%)\",\"windowSizes\":{}}"},"webos_app_demo_welcome.html":{"type":"text","data":"<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\"><style>\nbody{margin:0;padding:24px;background:#0b0f17;color:#e5e7eb;font-family:system-ui,sans-serif;line-height:1.6}\nh1{color:#00ff88;margin-top:0;font-size:22px}\ncode{background:#161b26;color:#00ff88;padding:2px 6px;border-radius:4px}\n.box{background:#121824;border:1px solid #243044;border-radius:8px;padding:14px;margin-top:14px}\n<\/style><\/head>\n<body>\n<h1>⚡ Web-OS Single-File Desktop<\/h1>\n<p>This entire desktop environment runs standalone in a single HTML file — no servers, frameworks, or external dependencies.<\/p>\n<div class=\"box\">\n<strong>Quick Start:<\/strong>\n<ul>\n<li><strong>Portable HTML Export:<\/strong> Click <em>Export Full HTML<\/em> in Manage Apps or Settings to save the entire Web-OS with all installed apps &amp; files inside one HTML file, then clear <code>localStorage<\/code> anytime.<\/li>\n<li><strong>Folders &amp; Pinning:<\/strong> Right-click the desktop to create folders, drag apps into folders, or pin favorites to the taskbar.<\/li>\n<li><strong>IPFS Apps:<\/strong> Pin decentralized apps via CID (<code>127.0.0.1:8080/ipfs/{CID}<\/code>) in Manage Apps or via <code>ipfs &lt;CID&gt;<\/code> in Terminal.<\/li>\n<li><strong>Remembered Windows:<\/strong> Resize any window edge/corner or use <code>−<\/code> / <code>+<\/code> — Web-OS remembers its size next time.<\/li>\n<\/ul>\n<\/div>\n<script>document.addEventListener(\"contextmenu\", function(e) { e.preventDefault(); });<\/script>\n<\/body><\/html>"},"webos_app_demo_calc.html":{"type":"text","data":"<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\"><style>\n*{box-sizing:border-box}\nbody{margin:0;background:#0a0a0a;color:#fff;font-family:monospace;display:flex;flex-direction:column;height:100vh;padding:12px}\n#disp{background:#141414;border:1px solid #333;color:#00ff88;font-size:26px;padding:14px;text-align:right;border-radius:6px;margin-bottom:10px;overflow:hidden}\n.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1}\nbutton{background:#1c1c1c;color:#eee;border:1px solid #333;border-radius:6px;font-size:18px;font-family:monospace;cursor:pointer}\nbutton:hover{background:#2a2a2a;border-color:#00ff88}\nbutton.op{color:#00ff88}\nbutton.eq{background:#00ff88;color:#000;font-weight:bold}\n<\/style><\/head>\n<body>\n<div id=\"disp\">0<\/div>\n<div class=\"grid\">\n<button onclick=\"clr()\">C<\/button><button class=\"op\" onclick=\"add('(')\">(<\/button><button class=\"op\" onclick=\"add(')')\">)<\/button><button class=\"op\" onclick=\"add('/')\">÷<\/button>\n<button onclick=\"add('7')\">7<\/button><button onclick=\"add('8')\">8<\/button><button onclick=\"add('9')\">9<\/button><button class=\"op\" onclick=\"add('*')\">×<\/button>\n<button onclick=\"add('4')\">4<\/button><button onclick=\"add('5')\">5<\/button><button onclick=\"add('6')\">6<\/button><button class=\"op\" onclick=\"add('-')\">−<\/button>\n<button onclick=\"add('1')\">1<\/button><button onclick=\"add('2')\">2<\/button><button onclick=\"add('3')\">3<\/button><button class=\"op\" onclick=\"add('+')\">+<\/button>\n<button onclick=\"add('0')\">0<\/button><button onclick=\"add('.')\">.<\/button><button onclick=\"back()\">⌫<\/button><button class=\"eq\" onclick=\"calc()\">=<\/button>\n<\/div>\n<script>\nlet expr='';\nconst d=document.getElementById('disp');\nfunction add(v){expr+=v;d.textContent=expr;}\nfunction clr(){expr='';d.textContent='0';}\nfunction back(){expr=expr.slice(0,-1);d.textContent=expr||'0';}\nfunction calc(){\n  try{\n    if(!/^[0-9+\\-*/().\\s]+$/.test(expr))throw 0;\n    const res=Function('\"use strict\";return('+expr+')')();\n    expr=String(Number.isFinite(res)?+res.toFixed(10):'Error');\n    d.textContent=expr;\n  }catch(_){d.textContent='Error';expr='';}\n}\n<\/script>\n<script>document.addEventListener(\"contextmenu\", function(e) { e.preventDefault(); });<\/script>\n<\/body><\/html>"},"webos_app_demo_snake.html":{"type":"text","data":"<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\"><style>\nbody{margin:0;background:#050505;color:#00ff88;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}\ncanvas{border:2px solid #00ff88;background:#0c0c0c;box-shadow:0 0 18px rgba(0,255,136,0.2)}\n.bar{display:flex;gap:16px;align-items:center;margin-bottom:10px;font-size:14px}\nbutton{background:#00ff88;color:#000;border:none;padding:5px 12px;border-radius:4px;font-weight:bold;cursor:pointer;font-family:monospace}\n<\/style><\/head>\n<body>\n<div class=\"bar\"><span>Score: <strong id=\"sc\">0<\/strong><\/span><span>Arrows / WASD<\/span><button onclick=\"reset()\">Restart<\/button><\/div>\n<canvas id=\"c\" width=\"360\" height=\"360\"><\/canvas>\n<script>\nconst c=document.getElementById('c'),ctx=c.getContext('2d'),g=18,n=20;\nlet snake,dir,nextDir,food,score,over;\nfunction spawn(){food={x:Math.floor(Math.random()*n),y:Math.floor(Math.random()*n)};}\nfunction reset(){snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dir={x:1,y:0};nextDir=dir;score=0;over=false;document.getElementById('sc').textContent=0;spawn();}\ndocument.addEventListener('keydown',e=>{\n  const k=e.key.toLowerCase();\n  if((k==='arrowup'||k==='w')&&dir.y===0)nextDir={x:0,y:-1};\n  if((k==='arrowdown'||k==='s')&&dir.y===0)nextDir={x:0,y:1};\n  if((k==='arrowleft'||k==='a')&&dir.x===0)nextDir={x:-1,y:0};\n  if((k==='arrowright'||k==='d')&&dir.x===0)nextDir={x:1,y:0};\n});\nfunction tick(){\n  if(!over){\n    dir=nextDir;\n    const head={x:(snake[0].x+dir.x+n)%n,y:(snake[0].y+dir.y+n)%n};\n    if(snake.some(s=>s.x===head.x&&s.y===head.y)){over=true;}\n    else{\n      snake.unshift(head);\n      if(head.x===food.x&&head.y===food.y){score+=10;document.getElementById('sc').textContent=score;spawn();}\n      else snake.pop();\n    }\n  }\n  ctx.fillStyle='#0c0c0c';ctx.fillRect(0,0,360,360);\n  ctx.fillStyle='#ff3366';ctx.fillRect(food.x*g+2,food.y*g+2,g-4,g-4);\n  snake.forEach((s,i)=>{ctx.fillStyle=i===0?'#00ff88':'#00aa55';ctx.fillRect(s.x*g+1,s.y*g+1,g-2,g-2);});\n  if(over){ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(0,0,360,360);ctx.fillStyle='#fff';ctx.font='bold 20px monospace';ctx.textAlign='center';ctx.fillText('GAME OVER',180,185);}\n}\nreset();setInterval(tick,110);\n<\/script>\n<script>document.addEventListener(\"contextmenu\", function(e) { e.preventDefault(); });<\/script>\n<\/body><\/html>"},"webos_apps.json":{"type":"text","data":"[\n  {\n    \"id\": \"demo_welcome\",\n    \"name\": \"Welcome\",\n    \"icon\": \"🚀\"\n  },\n  {\n    \"id\": \"demo_calc\",\n    \"name\": \"Calculator\",\n    \"icon\": \"🧮\"\n  },\n  {\n    \"id\": \"demo_snake\",\n    \"name\": \"Neon Snake\",\n    \"icon\": \"🐍\"\n  },\n  {\n    \"id\": \"app_mxfg53eq91l6t\",\n    \"name\": \"Media Player\",\n    \"icon\": \"▶️\"\n  }\n]"},"webos_app_app_mxfg53eq91l6t.html":{"type":"text","data":"<!DOCTYPE html>\n<html lang=\"de\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Web-VLC Player<\/title>\n<style>\n  * { box-sizing: border-box; user-select: none; }\n  body {\n    margin: 0; background: #0d0d0d; color: #eee;\n    font-family: 'Segoe UI', system-ui, sans-serif;\n    display: flex; flex-direction: column; height: 100vh; overflow: hidden;\n  }\n  .top-bar {\n    display: flex; gap: 6px; padding: 8px; background: #181818;\n    border-bottom: 1px solid #2b2b2b; align-items: center;\n  }\n  .vlc-badge {\n    background: #ff7a00; color: #000; font-weight: 900; font-size: 12px;\n    padding: 5px 8px; border-radius: 4px; letter-spacing: 0.5px; flex-shrink: 0;\n  }\n  #urlInput {\n    flex: 1; background: #101010; color: #fff; border: 1px solid #383838;\n    border-radius: 4px; padding: 7px 10px; font-size: 13px; outline: none; user-select: text;\n  }\n  #urlInput:focus { border-color: #ff7a00; }\n  button {\n    background: #252525; color: #eee; border: 1px solid #3c3c3c;\n    border-radius: 4px; padding: 6px 10px; font-size: 12px; cursor: pointer;\n    display: inline-flex; align-items: center; justify-content: center; gap: 4px;\n  }\n  button:hover { border-color: #ff7a00; color: #ff7a00; }\n  button.primary { background: #ff7a00; color: #000; border-color: #ff7a00; font-weight: bold; }\n  button.primary:hover { background: #ff942e; color: #000; }\n\n  .main { display: flex; flex: 1; min-height: 0; position: relative; }\n  .stage {\n    flex: 1; background: #000; position: relative;\n    display: flex; align-items: center; justify-content: center; overflow: hidden;\n  }\n  .stage.drag-over::after {\n    content: \"Datei hier ablegen (MP4, WebM, MP3, OGG, WAV...)\";\n    position: absolute; inset: 12px; border: 2px dashed #ff7a00; border-radius: 8px;\n    background: rgba(255, 122, 0, 0.12); color: #ff7a00; font-weight: bold;\n    display: flex; align-items: center; justify-content: center; font-size: 15px; pointer-events: none;\n  }\n  video { width: 100%; height: 100%; object-fit: contain; background: #000; }\n\n  #placeholder {\n    position: absolute; text-align: center; color: #777; pointer-events: none; padding: 20px;\n  }\n  #placeholder .cone { font-size: 46px; margin-bottom: 8px; }\n  #statusBanner {\n    position: absolute; top: 10px; left: 10px; right: 10px;\n    background: rgba(180, 30, 30, 0.92); color: #fff; padding: 8px 12px;\n    border-radius: 5px; font-size: 12px; display: none; z-index: 10;\n  }\n\n  .playlist {\n    width: 220px; background: #141414; border-left: 1px solid #2b2b2b;\n    display: flex; flex-direction: column;\n  }\n  .playlist.hidden { display: none; }\n  .playlist-head {\n    padding: 8px 10px; font-size: 12px; font-weight: bold; color: #ff7a00;\n    border-bottom: 1px solid #262626; display: flex; justify-content: space-between; align-items: center;\n  }\n  .playlist-items { flex: 1; overflow-y: auto; }\n  .pl-item {\n    padding: 7px 10px; font-size: 12px; border-bottom: 1px solid #1f1f1f;\n    cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #bbb;\n  }\n  .pl-item:hover { background: #1f1f1f; color: #fff; }\n  .pl-item.active { background: #261b10; color: #ff7a00; font-weight: bold; }\n\n  .controls {\n    background: #181818; border-top: 1px solid #2b2b2b; padding: 6px 10px 8px;\n    display: flex; flex-direction: column; gap: 6px;\n  }\n  .seek-row { display: flex; align-items: center; gap: 8px; font-family: monospace; font-size: 11px; color: #aaa; }\n  input[type=\"range\"] { accent-color: #ff7a00; cursor: pointer; }\n  #seekBar { flex: 1; height: 5px; }\n  .btn-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }\n  .btn-group { display: flex; align-items: center; gap: 5px; }\n  #volBar { width: 75px; height: 4px; }\n  select {\n    background: #252525; color: #eee; border: 1px solid #3c3c3c;\n    border-radius: 4px; padding: 5px 6px; font-size: 12px; cursor: pointer;\n  }\n<\/style>\n<\/head>\n<body>\n\n  <div class=\"top-bar\">\n    <span class=\"vlc-badge\">▲ VLC<\/span>\n    <input id=\"urlInput\" type=\"text\" placeholder=\"Medien-URL (.mp4, .webm, .mp3) oder IPFS-CID / ipfs://... einfügen\">\n    <button class=\"primary\" id=\"playUrlBtn\">▶ Play<\/button>\n    <button id=\"addQueueBtn\" title=\"Zur Playlist hinzufügen\">＋ Liste<\/button>\n    <button id=\"openFileBtn\" title=\"Lokale Datei öffnen\">📂 Datei<\/button>\n    <input id=\"filePicker\" type=\"file\" accept=\"video/*,audio/*,.mkv,.mp4,.webm,.mp3,.ogg,.wav,.flac\" multiple hidden>\n  <\/div>\n\n  <div class=\"main\">\n    <div class=\"stage\" id=\"stage\">\n      <div id=\"statusBanner\"><\/div>\n      <div id=\"placeholder\">\n        <div class=\"cone\">🚧<\/div>\n        <div><strong>Link oben einfügen<\/strong> oder <strong>Videodatei hierher ziehen<\/strong><\/div>\n        <div style=\"font-size:11px;margin-top:6px;color:#555\">Shortcuts: Leertaste (Play/Pause) · ←/→ (±5s) · ↑/↓ (Lautstärke) · M (Mute) · F (Vollbild)<\/div>\n      <\/div>\n      <video id=\"player\" playsinline referrerpolicy=\"no-referrer\"><\/video>\n    <\/div>\n\n    <div class=\"playlist\" id=\"playlistPanel\">\n      <div class=\"playlist-head\">\n        <span>Playlist<\/span>\n        <button id=\"clearListBtn\" style=\"padding:2px 6px;font-size:11px\">Leeren<\/button>\n      <\/div>\n      <div class=\"playlist-items\" id=\"playlistItems\"><\/div>\n    <\/div>\n  <\/div>\n\n  <div class=\"controls\">\n    <div class=\"seek-row\">\n      <span id=\"curTime\">00:00<\/span>\n      <input type=\"range\" id=\"seekBar\" min=\"0\" max=\"1000\" value=\"0\">\n      <span id=\"durTime\">00:00<\/span>\n    <\/div>\n    <div class=\"btn-row\">\n      <div class=\"btn-group\">\n        <button id=\"playPauseBtn\">▶<\/button>\n        <button id=\"stopBtn\">■<\/button>\n        <button id=\"backBtn\">-10s<\/button>\n        <button id=\"fwdBtn\">+10s<\/button>\n        <button id=\"nextBtn\">⏭<\/button>\n      <\/div>\n      <div class=\"btn-group\">\n        <select id=\"speedSel\" title=\"Geschwindigkeit\">\n          <option value=\"0.5\">0.5x<\/option>\n          <option value=\"0.75\">0.75x<\/option>\n          <option value=\"1\" selected>1.0x<\/option>\n          <option value=\"1.25\">1.25x<\/option>\n          <option value=\"1.5\">1.5x<\/option>\n          <option value=\"2\">2.0x<\/option>\n        <\/select>\n        <button id=\"muteBtn\">🔊<\/button>\n        <input type=\"range\" id=\"volBar\" min=\"0\" max=\"1\" step=\"0.02\" value=\"1\">\n        <button id=\"toggleListBtn\">☰ Liste<\/button>\n        <button id=\"fsBtn\">⛶<\/button>\n      <\/div>\n    <\/div>\n  <\/div>\n\n<script>\n  const player = document.getElementById('player');\n  const urlInput = document.getElementById('urlInput');\n  const seekBar = document.getElementById('seekBar');\n  const curTimeEl = document.getElementById('curTime');\n  const durTimeEl = document.getElementById('durTime');\n  const playPauseBtn = document.getElementById('playPauseBtn');\n  const placeholder = document.getElementById('placeholder');\n  const statusBanner = document.getElementById('statusBanner');\n  const playlistItems = document.getElementById('playlistItems');\n  const stage = document.getElementById('stage');\n\n  let queue = [];\n  let currentIndex = -1;\n\n  function showError(msg) {\n    statusBanner.textContent = msg;\n    statusBanner.style.display = 'block';\n  }\n  function clearError() {\n    statusBanner.style.display = 'none';\n  }\n\n  function normalizeMediaUrl(raw) {\n    let val = String(raw || '').trim();\n    if (!val) return null;\n    if (/^ipfs:\\/\\//i.test(val)) {\n      return 'http://127.0.0.1:8080/ipfs/' + val.replace(/^ipfs:\\/\\//i, '').replace(/^\\/+/, '');\n    }\n    if (/^(Qm[1-9A-HJ-NP-Za-km-z]{44,}|bafy[a-zA-Z0-9]{20,})(\\/.*)?$/.test(val)) {\n      return 'http://127.0.0.1:8080/ipfs/' + val;\n    }\n    if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(val)) {\n      val = 'https://' + val;\n    }\n    return val;\n  }\n\n  function formatTime(sec) {\n    if (!Number.isFinite(sec) || sec < 0) return '00:00';\n    const h = Math.floor(sec / 3600);\n    const m = Math.floor((sec % 3600) / 60);\n    const s = Math.floor(sec % 60);\n    return h > 0\n      ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`\n      : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;\n  }\n\n  function renderPlaylist() {\n    playlistItems.innerHTML = '';\n    queue.forEach((item, idx) => {\n      const div = document.createElement('div');\n      div.className = 'pl-item' + (idx === currentIndex ? ' active' : '');\n      div.textContent = `${idx + 1}. ${item.title}`;\n      div.title = item.title;\n      div.onclick = () => playIndex(idx);\n      playlistItems.appendChild(div);\n    });\n  }\n\n  function addItem(title, src, autoplay = true, isObjectUrl = false) {\n    queue.push({ title, src, isObjectUrl });\n    renderPlaylist();\n    if (autoplay || currentIndex === -1) {\n      playIndex(queue.length - 1);\n    }\n  }\n\n  function playIndex(idx) {\n    if (idx < 0 || idx >= queue.length) return;\n    clearError();\n    currentIndex = idx;\n    const item = queue[idx];\n    placeholder.style.display = 'none';\n    player.src = item.src;\n    player.playbackRate = parseFloat(document.getElementById('speedSel').value);\n    player.play().catch(err => {\n      showError('Wiedergabe konnte nicht gestartet werden: ' + err.message);\n    });\n    renderPlaylist();\n  }\n\n  document.getElementById('playUrlBtn').onclick = () => {\n    const src = normalizeMediaUrl(urlInput.value);\n    if (!src) return;\n    const label = src.split('/').pop().split('?')[0] || src;\n    addItem(decodeURIComponent(label), src, true);\n  };\n\n  document.getElementById('addQueueBtn').onclick = () => {\n    const src = normalizeMediaUrl(urlInput.value);\n    if (!src) return;\n    const label = src.split('/').pop().split('?')[0] || src;\n    addItem(decodeURIComponent(label), src, false);\n    urlInput.value = '';\n  };\n\n  urlInput.addEventListener('keydown', (e) => {\n    if (e.key === 'Enter') document.getElementById('playUrlBtn').click();\n  });\n\n  const filePicker = document.getElementById('filePicker');\n  document.getElementById('openFileBtn').onclick = () => filePicker.click();\n  filePicker.onchange = () => {\n    Array.from(filePicker.files).forEach((f, i) => {\n      addItem(f.name, URL.createObjectURL(f), i === 0, true);\n    });\n    filePicker.value = '';\n  };\n\n  stage.addEventListener('dragover', (e) => { e.preventDefault(); stage.classList.add('drag-over'); });\n  stage.addEventListener('dragleave', () => stage.classList.remove('drag-over'));\n  stage.addEventListener('drop', (e) => {\n    e.preventDefault();\n    stage.classList.remove('drag-over');\n    Array.from(e.dataTransfer.files).forEach((f, i) => {\n      addItem(f.name, URL.createObjectURL(f), i === 0, true);\n    });\n  });\n\n  playPauseBtn.onclick = () => {\n    if (!player.src) return;\n    player.paused ? player.play() : player.pause();\n  };\n  player.onclick = () => playPauseBtn.click();\n\n  document.getElementById('stopBtn').onclick = () => {\n    player.pause();\n    player.currentTime = 0;\n  };\n  document.getElementById('backBtn').onclick = () => { player.currentTime = Math.max(0, player.currentTime - 10); };\n  document.getElementById('fwdBtn').onclick = () => { player.currentTime = Math.min(player.duration || 0, player.currentTime + 10); };\n  document.getElementById('nextBtn').onclick = () => {\n    if (currentIndex + 1 < queue.length) playIndex(currentIndex + 1);\n  };\n\n  player.addEventListener('play', () => playPauseBtn.textContent = '⏸');\n  player.addEventListener('pause', () => playPauseBtn.textContent = '▶');\n  player.addEventListener('ended', () => {\n    if (currentIndex + 1 < queue.length) playIndex(currentIndex + 1);\n  });\n  player.addEventListener('error', () => {\n    showError('Stream/Datei konnte nicht geladen werden (ungültiger Link, CORS/Hotlink-Sperre oder nicht unterstützter Codec).');\n  });\n\n  player.addEventListener('timeupdate', () => {\n    curTimeEl.textContent = formatTime(player.currentTime);\n    if (Number.isFinite(player.duration) && player.duration > 0) {\n      durTimeEl.textContent = formatTime(player.duration);\n      seekBar.value = Math.round((player.currentTime / player.duration) * 1000);\n    }\n  });\n  seekBar.oninput = () => {\n    if (Number.isFinite(player.duration) && player.duration > 0) {\n      player.currentTime = (seekBar.value / 1000) * player.duration;\n    }\n  };\n\n  document.getElementById('speedSel').onchange = (e) => {\n    player.playbackRate = parseFloat(e.target.value);\n  };\n\n  const volBar = document.getElementById('volBar');\n  const muteBtn = document.getElementById('muteBtn');\n  volBar.oninput = () => {\n    player.volume = parseFloat(volBar.value);\n    player.muted = player.volume === 0;\n    muteBtn.textContent = player.muted ? '🔇' : '🔊';\n  };\n  muteBtn.onclick = () => {\n    player.muted = !player.muted;\n    muteBtn.textContent = player.muted ? '🔇' : '🔊';\n  };\n\n  document.getElementById('toggleListBtn').onclick = () => {\n    document.getElementById('playlistPanel').classList.toggle('hidden');\n  };\n  document.getElementById('clearListBtn').onclick = () => {\n    queue.forEach(item => { if (item.isObjectUrl) URL.revokeObjectURL(item.src); });\n    queue = [];\n    currentIndex = -1;\n    player.pause();\n    player.removeAttribute('src');\n    player.load();\n    placeholder.style.display = 'block';\n    renderPlaylist();\n  };\n\n  document.getElementById('fsBtn').onclick = () => {\n    if (!document.fullscreenElement) stage.requestFullscreen().catch(() => {});\n    else document.exitFullscreen().catch(() => {});\n  };\n\n  document.addEventListener('keydown', (e) => {\n    if (document.activeElement === urlInput) return;\n    if (e.code === 'Space') { e.preventDefault(); playPauseBtn.click(); }\n    else if (e.code === 'ArrowLeft') { player.currentTime = Math.max(0, player.currentTime - 5); }\n    else if (e.code === 'ArrowRight') { player.currentTime = Math.min(player.duration || 0, player.currentTime + 5); }\n    else if (e.code === 'ArrowUp') { e.preventDefault(); player.volume = Math.min(1, +(player.volume + 0.05).toFixed(2)); volBar.value = player.volume; }\n    else if (e.code === 'ArrowDown') { e.preventDefault(); player.volume = Math.max(0, +(player.volume - 0.05).toFixed(2)); volBar.value = player.volume; }\n    else if (e.key.toLowerCase() === 'm') { muteBtn.click(); }\n    else if (e.key.toLowerCase() === 'f') { document.getElementById('fsBtn').click(); }\n  });\n<\/script>\n<script>document.addEventListener(\"contextmenu\", function(e) { e.preventDefault(); });<\/script>\n<\/body>\n<\/html>"}}}</script>
+    <script id="webos-embedded-state" type="application/json">{"format":"webos-html-snapshot-v1","exportedAt":"2026-12-09T15:36:21.906Z","files":{"sys_config.json":{"type":"text","data":"{\"lang\":\"en\",\"iconSize\":85,\"accentColor\":\"#00ff88\",\"wallpaper\":\"radial-gradient(circle at center, #111827 0%, #030712 100%)\",\"windowSizes\":{\"folder:fld_mxg9yd40znrx\":{\"width\":540,\"height\":401}},\"pinnedItems\":[{\"type\":\"app\",\"id\":\"demo_welcome\"},{\"type\":\"app\",\"id\":\"demo_calc\"},{\"type\":\"app\",\"id\":\"demo_snake\"},{\"type\":\"app\",\"id\":\"app_mxfg53eq91l6t\"},{\"type\":\"sys\",\"id\":\"notes\"},{\"type\":\"sys\",\"id\":\"terminal\"}]}"},"webos_app_demo_welcome.html":{"type":"text","data":"<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\"><style>\nbody{margin:0;padding:24px;background:#0b0f17;color:#e5e7eb;font-family:system-ui,sans-serif;line-height:1.6}\nh1{color:#00ff88;margin-top:0;font-size:22px}\ncode{background:#161b26;color:#00ff88;padding:2px 6px;border-radius:4px}\n.box{background:#121824;border:1px solid #243044;border-radius:8px;padding:14px;margin-top:14px}\n<\/style><\/head>\n<body>\n<h1>⚡ Web-OS Single-File Desktop<\/h1>\n<p>This entire desktop environment runs standalone in a single HTML file — no servers, frameworks, or external dependencies.<\/p>\n<div class=\"box\">\n<strong>Quick Start:<\/strong>\n<ul>\n<li><strong>Portable HTML Export:<\/strong> Click <em>Export Full HTML<\/em> in Manage Apps or Settings to save the entire Web-OS with all installed apps &amp; files inside one HTML file, then clear <code>localStorage<\/code> anytime.<\/li>\n<li><strong>Folders &amp; Pinning:<\/strong> Right-click the desktop to create folders, drag apps into folders, or pin favorites to the taskbar.<\/li>\n<li><strong>IPFS Apps:<\/strong> Pin decentralized apps via CID (<code>127.0.0.1:8080/ipfs/{CID}<\/code>) in Manage Apps or via <code>ipfs &lt;CID&gt;<\/code> in Terminal.<\/li>\n<li><strong>Remembered Windows:<\/strong> Resize any window edge/corner or use <code>−<\/code> / <code>+<\/code> — Web-OS remembers its size next time.<\/li>\n<\/ul>\n<\/div>\n<script>document.addEventListener(\"contextmenu\", function(e) { e.preventDefault(); });<\/script>\n<\/body><\/html>"},"webos_app_demo_calc.html":{"type":"text","data":"<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\"><style>\n*{box-sizing:border-box}\nbody{margin:0;background:#0a0a0a;color:#fff;font-family:monospace;display:flex;flex-direction:column;height:100vh;padding:12px}\n#disp{background:#141414;border:1px solid #333;color:#00ff88;font-size:26px;padding:14px;text-align:right;border-radius:6px;margin-bottom:10px;overflow:hidden}\n.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;flex:1}\nbutton{background:#1c1c1c;color:#eee;border:1px solid #333;border-radius:6px;font-size:18px;font-family:monospace;cursor:pointer}\nbutton:hover{background:#2a2a2a;border-color:#00ff88}\nbutton.op{color:#00ff88}\nbutton.eq{background:#00ff88;color:#000;font-weight:bold}\n<\/style><\/head>\n<body>\n<div id=\"disp\">0<\/div>\n<div class=\"grid\">\n<button onclick=\"clr()\">C<\/button><button class=\"op\" onclick=\"add('(')\">(<\/button><button class=\"op\" onclick=\"add(')')\">)<\/button><button class=\"op\" onclick=\"add('/')\">÷<\/button>\n<button onclick=\"add('7')\">7<\/button><button onclick=\"add('8')\">8<\/button><button onclick=\"add('9')\">9<\/button><button class=\"op\" onclick=\"add('*')\">×<\/button>\n<button onclick=\"add('4')\">4<\/button><button onclick=\"add('5')\">5<\/button><button onclick=\"add('6')\">6<\/button><button class=\"op\" onclick=\"add('-')\">−<\/button>\n<button onclick=\"add('1')\">1<\/button><button onclick=\"add('2')\">2<\/button><button onclick=\"add('3')\">3<\/button><button class=\"op\" onclick=\"add('+')\">+<\/button>\n<button onclick=\"add('0')\">0<\/button><button onclick=\"add('.')\">.<\/button><button onclick=\"back()\">⌫<\/button><button class=\"eq\" onclick=\"calc()\">=<\/button>\n<\/div>\n<script>\nlet expr='';\nconst d=document.getElementById('disp');\nfunction add(v){expr+=v;d.textContent=expr;}\nfunction clr(){expr='';d.textContent='0';}\nfunction back(){expr=expr.slice(0,-1);d.textContent=expr||'0';}\nfunction calc(){\n  try{\n    if(!/^[0-9+\\-*/().\\s]+$/.test(expr))throw 0;\n    const res=Function('\"use strict\";return('+expr+')')();\n    expr=String(Number.isFinite(res)?+res.toFixed(10):'Error');\n    d.textContent=expr;\n  }catch(_){d.textContent='Error';expr='';}\n}\n<\/script>\n<script>document.addEventListener(\"contextmenu\", function(e) { e.preventDefault(); });<\/script>\n<\/body><\/html>"},"webos_app_demo_snake.html":{"type":"text","data":"<!DOCTYPE html>\n<html lang=\"en\">\n<head><meta charset=\"UTF-8\"><style>\nbody{margin:0;background:#050505;color:#00ff88;font-family:monospace;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh}\ncanvas{border:2px solid #00ff88;background:#0c0c0c;box-shadow:0 0 18px rgba(0,255,136,0.2)}\n.bar{display:flex;gap:16px;align-items:center;margin-bottom:10px;font-size:14px}\nbutton{background:#00ff88;color:#000;border:none;padding:5px 12px;border-radius:4px;font-weight:bold;cursor:pointer;font-family:monospace}\n<\/style><\/head>\n<body>\n<div class=\"bar\"><span>Score: <strong id=\"sc\">0<\/strong><\/span><span>Arrows / WASD<\/span><button onclick=\"reset()\">Restart<\/button><\/div>\n<canvas id=\"c\" width=\"360\" height=\"360\"><\/canvas>\n<script>\nconst c=document.getElementById('c'),ctx=c.getContext('2d'),g=18,n=20;\nlet snake,dir,nextDir,food,score,over;\nfunction spawn(){food={x:Math.floor(Math.random()*n),y:Math.floor(Math.random()*n)};}\nfunction reset(){snake=[{x:10,y:10},{x:9,y:10},{x:8,y:10}];dir={x:1,y:0};nextDir=dir;score=0;over=false;document.getElementById('sc').textContent=0;spawn();}\ndocument.addEventListener('keydown',e=>{\n  const k=e.key.toLowerCase();\n  if((k==='arrowup'||k==='w')&&dir.y===0)nextDir={x:0,y:-1};\n  if((k==='arrowdown'||k==='s')&&dir.y===0)nextDir={x:0,y:1};\n  if((k==='arrowleft'||k==='a')&&dir.x===0)nextDir={x:-1,y:0};\n  if((k==='arrowright'||k==='d')&&dir.x===0)nextDir={x:1,y:0};\n});\nfunction tick(){\n  if(!over){\n    dir=nextDir;\n    const head={x:(snake[0].x+dir.x+n)%n,y:(snake[0].y+dir.y+n)%n};\n    if(snake.some(s=>s.x===head.x&&s.y===head.y)){over=true;}\n    else{\n      snake.unshift(head);\n      if(head.x===food.x&&head.y===food.y){score+=10;document.getElementById('sc').textContent=score;spawn();}\n      else snake.pop();\n    }\n  }\n  ctx.fillStyle='#0c0c0c';ctx.fillRect(0,0,360,360);\n  ctx.fillStyle='#ff3366';ctx.fillRect(food.x*g+2,food.y*g+2,g-4,g-4);\n  snake.forEach((s,i)=>{ctx.fillStyle=i===0?'#00ff88':'#00aa55';ctx.fillRect(s.x*g+1,s.y*g+1,g-2,g-2);});\n  if(over){ctx.fillStyle='rgba(0,0,0,0.7)';ctx.fillRect(0,0,360,360);ctx.fillStyle='#fff';ctx.font='bold 20px monospace';ctx.textAlign='center';ctx.fillText('GAME OVER',180,185);}\n}\nreset();setInterval(tick,110);\n<\/script>\n<script>document.addEventListener(\"contextmenu\", function(e) { e.preventDefault(); });<\/script>\n<\/body><\/html>"},"webos_apps.json":{"type":"text","data":"[\n  {\n    \"id\": \"demo_welcome\",\n    \"name\": \"Welcome\",\n    \"icon\": \"🚀\"\n  },\n  {\n    \"id\": \"demo_calc\",\n    \"name\": \"Calculator\",\n    \"icon\": \"🧮\"\n  },\n  {\n    \"id\": \"demo_snake\",\n    \"name\": \"Neon Snake\",\n    \"icon\": \"🐍\"\n  },\n  {\n    \"id\": \"app_mxfg53eq91l6t\",\n    \"name\": \"Media Player\",\n    \"icon\": \"▶️\"\n  },\n  {\n    \"id\": \"app_mxg9zu24ee2oj\",\n    \"name\": \"Bat To Exe\",\n    \"icon\": \"🌐\"\n  },\n  {\n    \"id\": \"app_mxga1eun7ae8x\",\n    \"name\": \"Ps1 To Exe\",\n    \"icon\": \"🌐\"\n  },\n  {\n    \"id\": \"app_mxga3q3mb4lsk\",\n    \"name\": \"Vbs To Exe\",\n    \"icon\": \"🌐\"\n  },\n  {\n    \"id\": \"app_mxgage54naboj\",\n    \"name\": \"Html Encryptor\",\n    \"icon\": \"🌐\"\n  },\n  {\n    \"id\": \"app_mxgaikeeb70r3\",\n    \"name\": \"Html Packer\",\n    \"icon\": \"🌐\"\n  }\n]"},"webos_app_app_mxfg53eq91l6t.html":{"type":"text","data":"<!DOCTYPE html>\n<html lang=\"de\">\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n<title>Web-VLC Player<\/title>\n<style>\n  * { box-sizing: border-box; user-select: none; }\n  body {\n    margin: 0; background: #0d0d0d; color: #eee;\n    font-family: 'Segoe UI', system-ui, sans-serif;\n    display: flex; flex-direction: column; height: 100vh; overflow: hidden;\n  }\n  .top-bar {\n    display: flex; gap: 6px; padding: 8px; background: #181818;\n    border-bottom: 1px solid #2b2b2b; align-items: center;\n  }\n  .vlc-badge {\n    background: #ff7a00; color: #000; font-weight: 900; font-size: 12px;\n    padding: 5px 8px; border-radius: 4px; letter-spacing: 0.5px; flex-shrink: 0;\n  }\n  #urlInput {\n    flex: 1; background: #101010; color: #fff; border: 1px solid #383838;\n    border-radius: 4px; padding: 7px 10px; font-size: 13px; outline: none; user-select: text;\n  }\n  #urlInput:focus { border-color: #ff7a00; }\n  button {\n    background: #252525; color: #eee; border: 1px solid #3c3c3c;\n    border-radius: 4px; padding: 6px 10px; font-size: 12px; cursor: pointer;\n    display: inline-flex; align-items: center; justify-content: center; gap: 4px;\n  }\n  button:hover { border-color: #ff7a00; color: #ff7a00; }\n  button.primary { background: #ff7a00; color: #000; border-color: #ff7a00; font-weight: bold; }\n  button.primary:hover { background: #ff942e; color: #000; }\n\n  .main { display: flex; flex: 1; min-height: 0; position: relative; }\n  .stage {\n    flex: 1; background: #000; position: relative;\n    display: flex; align-items: center; justify-content: center; overflow: hidden;\n  }\n  .stage.drag-over::after {\n    content: \"Datei hier ablegen (MP4, WebM, MP3, OGG, WAV...)\";\n    position: absolute; inset: 12px; border: 2px dashed #ff7a00; border-radius: 8px;\n    background: rgba(255, 122, 0, 0.12); color: #ff7a00; font-weight: bold;\n    display: flex; align-items: center; justify-content: center; font-size: 15px; pointer-events: none;\n  }\n  video { width: 100%; height: 100%; object-fit: contain; background: #000; }\n\n  #placeholder {\n    position: absolute; text-align: center; color: #777; pointer-events: none; padding: 20px;\n  }\n  #placeholder .cone { font-size: 46px; margin-bottom: 8px; }\n  #statusBanner {\n    position: absolute; top: 10px; left: 10px; right: 10px;\n    background: rgba(180, 30, 30, 0.92); color: #fff; padding: 8px 12px;\n    border-radius: 5px; font-size: 12px; display: none; z-index: 10;\n  }\n\n  .playlist {\n    width: 220px; background: #141414; border-left: 1px solid #2b2b2b;\n    display: flex; flex-direction: column;\n  }\n  .playlist.hidden { display: none; }\n  .playlist-head {\n    padding: 8px 10px; font-size: 12px; font-weight: bold; color: #ff7a00;\n    border-bottom: 1px solid #262626; display: flex; justify-content: space-between; align-items: center;\n  }\n  .playlist-items { flex: 1; overflow-y: auto; }\n  .pl-item {\n    padding: 7px 10px; font-size: 12px; border-bottom: 1px solid #1f1f1f;\n    cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: #bbb;\n  }\n  .pl-item:hover { background: #1f1f1f; color: #fff; }\n  .pl-item.active { background: #261b10; color: #ff7a00; font-weight: bold; }\n\n  .controls {\n    background: #181818; border-top: 1px solid #2b2b2b; padding: 6px 10px 8px;\n    display: flex; flex-direction: column; gap: 6px;\n  }\n  .seek-row { display: flex; align-items: center; gap: 8px; font-family: monospace; font-size: 11px; color: #aaa; }\n  input[type=\"range\"] { accent-color: #ff7a00; cursor: pointer; }\n  #seekBar { flex: 1; height: 5px; }\n  .btn-row { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }\n  .btn-group { display: flex; align-items: center; gap: 5px; }\n  #volBar { width: 75px; height: 4px; }\n  select {\n    background: #252525; color: #eee; border: 1px solid #3c3c3c;\n    border-radius: 4px; padding: 5px 6px; font-size: 12px; cursor: pointer;\n  }\n<\/style>\n<\/head>\n<body>\n\n  <div class=\"top-bar\">\n    <span class=\"vlc-badge\">▲ VLC<\/span>\n    <input id=\"urlInput\" type=\"text\" placeholder=\"Medien-URL (.mp4, .webm, .mp3) oder IPFS-CID / ipfs://... einfügen\">\n    <button class=\"primary\" id=\"playUrlBtn\">▶ Play<\/button>\n    <button id=\"addQueueBtn\" title=\"Zur Playlist hinzufügen\">＋ Liste<\/button>\n    <button id=\"openFileBtn\" title=\"Lokale Datei öffnen\">📂 Datei<\/button>\n    <input id=\"filePicker\" type=\"file\" accept=\"video/*,audio/*,.mkv,.mp4,.webm,.mp3,.ogg,.wav,.flac\" multiple hidden>\n  <\/div>\n\n  <div class=\"main\">\n    <div class=\"stage\" id=\"stage\">\n      <div id=\"statusBanner\"><\/div>\n      <div id=\"placeholder\">\n        <div class=\"cone\">🚧<\/div>\n        <div><strong>Link oben einfügen<\/strong> oder <strong>Videodatei hierher ziehen<\/strong><\/div>\n        <div style=\"font-size:11px;margin-top:6px;color:#555\">Shortcuts: Leertaste (Play/Pause) · ←/→ (±5s) · ↑/↓ (Lautstärke) · M (Mute) · F (Vollbild)<\/div>\n      <\/div>\n      <video id=\"player\" playsinline referrerpolicy=\"no-referrer\"><\/video>\n    <\/div>\n\n    <div class=\"playlist\" id=\"playlistPanel\">\n      <div class=\"playlist-head\">\n        <span>Playlist<\/span>\n        <button id=\"clearListBtn\" style=\"padding:2px 6px;font-size:11px\">Leeren<\/button>\n      <\/div>\n      <div class=\"playlist-items\" id=\"playlistItems\"><\/div>\n    <\/div>\n  <\/div>\n\n  <div class=\"controls\">\n    <div class=\"seek-row\">\n      <span id=\"curTime\">00:00<\/span>\n      <input type=\"range\" id=\"seekBar\" min=\"0\" max=\"1000\" value=\"0\">\n      <span id=\"durTime\">00:00<\/span>\n    <\/div>\n    <div class=\"btn-row\">\n      <div class=\"btn-group\">\n        <button id=\"playPauseBtn\">▶<\/button>\n        <button id=\"stopBtn\">■<\/button>\n        <button id=\"backBtn\">-10s<\/button>\n        <button id=\"fwdBtn\">+10s<\/button>\n        <button id=\"nextBtn\">⏭<\/button>\n      <\/div>\n      <div class=\"btn-group\">\n        <select id=\"speedSel\" title=\"Geschwindigkeit\">\n          <option value=\"0.5\">0.5x<\/option>\n          <option value=\"0.75\">0.75x<\/option>\n          <option value=\"1\" selected>1.0x<\/option>\n          <option value=\"1.25\">1.25x<\/option>\n          <option value=\"1.5\">1.5x<\/option>\n          <option value=\"2\">2.0x<\/option>\n        <\/select>\n        <button id=\"muteBtn\">🔊<\/button>\n        <input type=\"range\" id=\"volBar\" min=\"0\" max=\"1\" step=\"0.02\" value=\"1\">\n        <button id=\"toggleListBtn\">☰ Liste<\/button>\n        <button id=\"fsBtn\">⛶<\/button>\n      <\/div>\n    <\/div>\n  <\/div>\n\n<script>\n  const player = document.getElementById('player');\n  const urlInput = document.getElementById('urlInput');\n  const seekBar = document.getElementById('seekBar');\n  const curTimeEl = document.getElementById('curTime');\n  const durTimeEl = document.getElementById('durTime');\n  const playPauseBtn = document.getElementById('playPauseBtn');\n  const placeholder = document.getElementById('placeholder');\n  const statusBanner = document.getElementById('statusBanner');\n  const playlistItems = document.getElementById('playlistItems');\n  const stage = document.getElementById('stage');\n\n  let queue = [];\n  let currentIndex = -1;\n\n  function showError(msg) {\n    statusBanner.textContent = msg;\n    statusBanner.style.display = 'block';\n  }\n  function clearError() {\n    statusBanner.style.display = 'none';\n  }\n\n  function normalizeMediaUrl(raw) {\n    let val = String(raw || '').trim();\n    if (!val) return null;\n    if (/^ipfs:\\/\\//i.test(val)) {\n      return 'http://127.0.0.1:8080/ipfs/' + val.replace(/^ipfs:\\/\\//i, '').replace(/^\\/+/, '');\n    }\n    if (/^(Qm[1-9A-HJ-NP-Za-km-z]{44,}|bafy[a-zA-Z0-9]{20,})(\\/.*)?$/.test(val)) {\n      return 'http://127.0.0.1:8080/ipfs/' + val;\n    }\n    if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(val)) {\n      val = 'https://' + val;\n    }\n    return val;\n  }\n\n  function formatTime(sec) {\n    if (!Number.isFinite(sec) || sec < 0) return '00:00';\n    const h = Math.floor(sec / 3600);\n    const m = Math.floor((sec % 3600) / 60);\n    const s = Math.floor(sec % 60);\n    return h > 0\n      ? `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`\n      : `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;\n  }\n\n  function renderPlaylist() {\n    playlistItems.innerHTML = '';\n    queue.forEach((item, idx) => {\n      const div = document.createElement('div');\n      div.className = 'pl-item' + (idx === currentIndex ? ' active' : '');\n      div.textContent = `${idx + 1}. ${item.title}`;\n      div.title = item.title;\n      div.onclick = () => playIndex(idx);\n      playlistItems.appendChild(div);\n    });\n  }\n\n  function addItem(title, src, autoplay = true, isObjectUrl = false) {\n    queue.push({ title, src, isObjectUrl });\n    renderPlaylist();\n    if (autoplay || currentIndex === -1) {\n      playIndex(queue.length - 1);\n    }\n  }\n\n  function playIndex(idx) {\n    if (idx < 0 || idx >= queue.length) return;\n    clearError();\n    currentIndex = idx;\n    const item = queue[idx];\n    placeholder.style.display = 'none';\n    player.src = item.src;\n    player.playbackRate = parseFloat(document.getElementById('speedSel').value);\n    player.play().catch(err => {\n      showError('Wiedergabe konnte nicht gestartet werden: ' + err.message);\n    });\n    renderPlaylist();\n  }\n\n  document.getElementById('playUrlBtn').onclick = () => {\n    const src = normalizeMediaUrl(urlInput.value);\n    if (!src) return;\n    const label = src.split('/').pop().split('?')[0] || src;\n    addItem(decodeURIComponent(label), src, true);\n  };\n\n  document.getElementById('addQueueBtn').onclick = () => {\n    const src = normalizeMediaUrl(urlInput.value);\n    if (!src) return;\n    const label = src.split('/').pop().split('?')[0] || src;\n    addItem(decodeURIComponent(label), src, false);\n    urlInput.value = '';\n  };\n\n  urlInput.addEventListener('keydown', (e) => {\n    if (e.key === 'Enter') document.getElementById('playUrlBtn').click();\n  });\n\n  const filePicker = document.getElementById('filePicker');\n  document.getElementById('openFileBtn').onclick = () => filePicker.click();\n  filePicker.onchange = () => {\n    Array.from(filePicker.files).forEach((f, i) => {\n      addItem(f.name, URL.createObjectURL(f), i === 0, true);\n    });\n    filePicker.value = '';\n  };\n\n  stage.addEventListener('dragover', (e) => { e.preventDefault(); stage.classList.add('drag-over'); });\n  stage.addEventListener('dragleave', () => stage.classList.remove('drag-over'));\n  stage.addEventListener('drop', (e) => {\n    e.preventDefault();\n    stage.classList.remove('drag-over');\n    Array.from(e.dataTransfer.files).forEach((f, i) => {\n      addItem(f.name, URL.createObjectURL(f), i === 0, true);\n    });\n  });\n\n  playPauseBtn.onclick = () => {\n    if (!player.src) return;\n    player.paused ? player.play() : player.pause();\n  };\n  player.onclick = () => playPauseBtn.click();\n\n  document.getElementById('stopBtn').onclick = () => {\n    player.pause();\n    player.currentTime = 0;\n  };\n  document.getElementById('backBtn').onclick = () => { player.currentTime = Math.max(0, player.currentTime - 10); };\n  document.getElementById('fwdBtn').onclick = () => { player.currentTime = Math.min(player.duration || 0, player.currentTime + 10); };\n  document.getElementById('nextBtn').onclick = () => {\n    if (currentIndex + 1 < queue.length) playIndex(currentIndex + 1);\n  };\n\n  player.addEventListener('play', () => playPauseBtn.textContent = '⏸');\n  player.addEventListener('pause', () => playPauseBtn.textContent = '▶');\n  player.addEventListener('ended', () => {\n    if (currentIndex + 1 < queue.length) playIndex(currentIndex + 1);\n  });\n  player.addEventListener('error', () => {\n    showError('Stream/Datei konnte nicht geladen werden (ungültiger Link, CORS/Hotlink-Sperre oder nicht unterstützter Codec).');\n  });\n\n  player.addEventListener('timeupdate', () => {\n    curTimeEl.textContent = formatTime(player.currentTime);\n    if (Number.isFinite(player.duration) && player.duration > 0) {\n      durTimeEl.textContent = formatTime(player.duration);\n      seekBar.value = Math.round((player.currentTime / player.duration) * 1000);\n    }\n  });\n  seekBar.oninput = () => {\n    if (Number.isFinite(player.duration) && player.duration > 0) {\n      player.currentTime = (seekBar.value / 1000) * player.duration;\n    }\n  };\n\n  document.getElementById('speedSel').onchange = (e) => {\n    player.playbackRate = parseFloat(e.target.value);\n  };\n\n  const volBar = document.getElementById('volBar');\n  const muteBtn = document.getElementById('muteBtn');\n  volBar.oninput = () => {\n    player.volume = parseFloat(volBar.value);\n    player.muted = player.volume === 0;\n    muteBtn.textContent = player.muted ? '🔇' : '🔊';\n  };\n  muteBtn.onclick = () => {\n    player.muted = !player.muted;\n    muteBtn.textContent = player.muted ? '🔇' : '🔊';\n  };\n\n  document.getElementById('toggleListBtn').onclick = () => {\n    document.getElementById('playlistPanel').classList.toggle('hidden');\n  };\n  document.getElementById('clearListBtn').onclick = () => {\n    queue.forEach(item => { if (item.isObjectUrl) URL.revokeObjectURL(item.src); });\n    queue = [];\n    currentIndex = -1;\n    player.pause();\n    player.removeAttribute('src');\n    player.load();\n    placeholder.style.display = 'block';\n    renderPlaylist();\n  };\n\n  document.getElementById('fsBtn').onclick = () => {\n    if (!document.fullscreenElement) stage.requestFullscreen().catch(() => {});\n    else document.exitFullscreen().catch(() => {});\n  };\n\n  document.addEventListener('keydown', (e) => {\n    if (document.activeElement === urlInput) return;\n    if (e.code === 'Space') { e.preventDefault(); playPauseBtn.click(); }\n    else if (e.code === 'ArrowLeft') { player.currentTime = Math.max(0, player.currentTime - 5); }\n    else if (e.code === 'ArrowRight') { player.currentTime = Math.min(player.duration || 0, player.currentTime + 5); }\n    else if (e.code === 'ArrowUp') { e.preventDefault(); player.volume = Math.min(1, +(player.volume + 0.05).toFixed(2)); volBar.value = player.volume; }\n    else if (e.code === 'ArrowDown') { e.preventDefault(); player.volume = Math.max(0, +(player.volume - 0.05).toFixed(2)); volBar.value = player.volume; }\n    else if (e.key.toLowerCase() === 'm') { muteBtn.click(); }\n    else if (e.key.toLowerCase() === 'f') { document.getElementById('fsBtn').click(); }\n  });\n<\/script>\n<script>document.addEventListener(\"contextmenu\", function(e) { e.preventDefault(); });<\/script>\n<\/body>\n<\/html>"},"webos_folders.json":{"type":"text","data":"[\n  {\n    \"id\": \"fld_mxg9yd40znrx\",\n    \"name\": \"IPFS\",\n    \"icon\": \"📁\",\n    \"items\": [\n      {\n        \"type\": \"app\",\n        \"id\": \"app_mxg9zu24ee2oj\"\n      },\n      {\n        \"type\": \"app\",\n        \"id\": \"app_mxga1eun7ae8x\"\n      },\n      {\n        \"type\": \"app\",\n        \"id\": \"app_mxga3q3mb4lsk\"\n      },\n      {\n        \"type\": \"app\",\n        \"id\": \"app_mxgage54naboj\"\n      },\n      {\n        \"type\": \"app\",\n        \"id\": \"app_mxgaikeeb70r3\"\n      }\n    ]\n  }\n]"},"webos_app_app_mxg9zu24ee2oj.html":{"type":"text","data":"<html>\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\nhtml, body {\nmargin: 0;\nwidth: 100%;\nheight: 100%;\noverflow: hidden;\n}\niframe {\nwidth: 100%;\nheight: 100%;\nborder: 0;\ndisplay: block;\n}\n<\/style>\n<\/head>\n<body>\n<iframe src=\"http://127.0.0.1:8080/ipfs/QmdVVGp1xTQgt6nwuikAcfdH557v5bMzL5Fd6ZDCN518iL\" referrerpolicy=\"no-referrer\"><\/iframe>\n<script>document.addEventListener(\"contextmenu\", function(e) { e.preventDefault(); });<\/script>\n<\/body>\n<\/html>"},"webos_app_app_mxga1eun7ae8x.html":{"type":"text","data":"<html>\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\nhtml, body {\nmargin: 0;\nwidth: 100%;\nheight: 100%;\noverflow: hidden;\n}\niframe {\nwidth: 100%;\nheight: 100%;\nborder: 0;\ndisplay: block;\n}\n<\/style>\n<\/head>\n<body>\n<iframe src=\"http://127.0.0.1:8080/ipfs/QmcQFzafFYL6PqexmarMqfbcQWVGB8Ntn51y6X42ew8KNo\" referrerpolicy=\"no-referrer\"><\/iframe>\n<script>document.addEventListener(\"contextmenu\", function(e) { e.preventDefault(); });<\/script>\n<\/body>\n<\/html>"},"webos_app_app_mxga3q3mb4lsk.html":{"type":"text","data":"<html>\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\nhtml, body {\nmargin: 0;\nwidth: 100%;\nheight: 100%;\noverflow: hidden;\n}\niframe {\nwidth: 100%;\nheight: 100%;\nborder: 0;\ndisplay: block;\n}\n<\/style>\n<\/head>\n<body>\n<iframe src=\"http://127.0.0.1:8080/ipfs/QmYFgupj7TwjCEX7ZtHX6zmbrCWsoSjsdqxvFxswGARanU\" referrerpolicy=\"no-referrer\"><\/iframe>\n<script>document.addEventListener(\"contextmenu\", function(e) { e.preventDefault(); });<\/script>\n<\/body>\n<\/html>"},"webos_app_app_mxgage54naboj.html":{"type":"text","data":"<html>\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\nhtml, body {\nmargin: 0;\nwidth: 100%;\nheight: 100%;\noverflow: hidden;\n}\niframe {\nwidth: 100%;\nheight: 100%;\nborder: 0;\ndisplay: block;\n}\n<\/style>\n<\/head>\n<body>\n<iframe src=\"http://127.0.0.1:8080/ipfs/QmSeB3eqHPZjNXnr6sUEPKKsxy2uDTwHscMApWZjYo9w8B\" referrerpolicy=\"no-referrer\"><\/iframe>\n<script>document.addEventListener(\"contextmenu\", function(e) { e.preventDefault(); });<\/script>\n<\/body>\n<\/html>"},"webos_app_app_mxgaikeeb70r3.html":{"type":"text","data":"<html>\n<head>\n<meta charset=\"UTF-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<style>\nhtml, body {\nmargin: 0;\nwidth: 100%;\nheight: 100%;\noverflow: hidden;\n}\niframe {\nwidth: 100%;\nheight: 100%;\nborder: 0;\ndisplay: block;\n}\n<\/style>\n<\/head>\n<body>\n<iframe src=\"http://127.0.0.1:8080/ipfs/QmUAfAv6cseU4NR4GKrNrD2Qcd3CFdSf7vd7TeV7ecqA3x\" referrerpolicy=\"no-referrer\"><\/iframe>\n<script>document.addEventListener(\"contextmenu\", function(e) { e.preventDefault(); });<\/script>\n<\/body>\n<\/html>"}}}</script>
 
     <script>
         // ==========================================
@@ -451,10 +576,29 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 bootBtn: 'INITIATE WEB-OS',
                 bootFullscreen: 'Start in Fullscreen',
                 start: '⚡ Start',
+                searchBtn: 'Search',
+                searchPlaceholder: 'Search apps, folders, files, commands or ipfs <CID>...',
+                searchNoResults: 'No matching apps, folders or files.',
+                searchActionIpfs: 'Open IPFS CID in window',
                 startPrograms: 'Apps',
                 submenuFolders: 'Folders',
                 submenuApps: 'Applications',
                 noSubmenuItems: 'No apps installed',
+                notes: 'Notes',
+                newNoteBtn: '＋ Note',
+                noteTitlePlaceholder: 'Note title...',
+                noteBodyPlaceholder: 'Write your notes here (automatically saved in Web-OS & included in HTML exports)...',
+                noteSaveToDesktopBtn: '💾 Save to Desktop',
+                noteDeleteBtn: '🗑️ Delete',
+                noteDefaultTitle: 'Untitled Note',
+                noteSavedDesktop: 'Saved "{name}" onto Desktop.',
+                confirmDeleteNote: 'Delete note "{name}"?',
+                viewerSaveBtn: '💾 Save File',
+                viewerCopyBtn: '📋 Copy',
+                viewerCopiedBtn: '✅ Copied',
+                viewerSaved: 'File "{name}" saved.',
+                viewerZoomFit: 'Fit Screen',
+                viewerZoomActual: '100% Size',
                 settings: 'Settings',
                 systemSettings: 'System Settings',
                 manageApps: 'Manage Apps',
@@ -481,7 +625,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 resetWinSizesBtn: '📐 Reset Saved Window Sizes',
                 winSizesReset: 'All saved window sizes have been reset.',
                 backupSection: 'Portable HTML Snapshot & Storage',
-                exportHtmlBtn: '📦 Export Full HTML (Standalone)',
+                exportHtmlBtn: 'Export Full HTML (Standalone)',
                 exportJsonBtn: '⬇ Export JSON',
                 importAllBtn: '⬆ Import (.html / .json)',
                 clearStorageBtn: '🧹 Clear LocalStorage',
@@ -510,15 +654,17 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 folderDesktopRoot: '🖥️ Desktop (Root)',
                 appCodeLabel: 'HTML Code',
                 saveAppBtn: '💾 Save Application',
+                previewAppBtn: '👁 Preview',
                 newAppBtn: '＋ New',
                 newFolderBtn: '📁 New Folder',
                 exportAppsBtn: '⬇ Export JSON',
                 exportFullBtn: '📦 Export Full HTML',
                 importBtn: '⬆ Import (.html / .json)',
-                securityNote: 'Security: Apps run inside an isolated iframe with right-click menu disabled and without direct access to Web-OS storage.',
+                securityNote: 'Security: Apps run inside an isolated sandboxed iframe with right-click menu disabled and without access to Web-OS storage.',
                 installedAppsTitle: 'Installed Applications',
                 noAppsYet: 'No custom apps created yet.',
                 editBtn: 'Edit',
+                duplicateBtn: 'Duplicate',
                 deleteBtn: 'Delete',
                 confirmDeleteApp: 'Delete application "{name}"?',
                 missingNameOrCode: 'Please enter both a name and HTML code.',
@@ -530,7 +676,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 appsImported: 'Apps imported.',
                 singleHtmlImported: 'HTML file "{name}" installed as a desktop app.',
                 appLoadError: 'Could not load app: ',
-                videoLoadError: 'Could not load video "{name}": ',
+                videoLoadError: 'Could not load media "{name}": ',
                 winShrink: 'Shrink window',
                 winEnlarge: 'Enlarge window',
                 winMinimize: 'Minimize',
@@ -539,6 +685,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 winClose: 'Close',
                 ctxOpen: 'Open',
                 ctxNewFolder: 'New Folder',
+                ctxNewNote: 'New Note',
+                ctxQuickSearch: 'Quick Search (Ctrl+K)',
                 ctxRenameFolder: 'Rename Folder',
                 ctxDeleteFolder: 'Delete Folder (keep items)',
                 ctxPinTaskbar: 'Pin to Taskbar',
@@ -553,11 +701,13 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 folderItemsCount: '{count} item(s)',
                 folderRenameBtn: '✏️ Rename',
                 folderDeleteBtn: '🗑️ Delete Folder',
-                termWelcome: "Web-OS Terminal v3.4.\nType 'help' for available commands.\n----------------------------------------\n",
+                termWelcome: "Web-OS Terminal v3.5.\nType 'help' for available commands (↑/↓ history, Tab autocomplete).\n----------------------------------------\n",
                 termNotFound: "❌ Command '{cmd}' not found. Type 'help'.\n",
                 cmdHelpHeader: "Available commands:\n",
                 cmdHelpDesc: 'Shows all registered commands',
                 cmdClsDesc: 'Clears the terminal screen',
+                cmdSysinfoDesc: 'Shows system & storage statistics',
+                cmdNotesDesc: 'Opens the Quick Notes scratchpad',
                 cmdAppsDesc: 'Opens the App Manager',
                 cmdSettingsDesc: 'Opens System Settings',
                 cmdSupportDesc: 'Opens the Support & Monero Donation window',
@@ -565,32 +715,37 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 cmdExportDesc: 'Exports complete standalone HTML (or "export json")',
                 cmdClearStorageDesc: 'Frees browser localStorage after confirmation',
                 cmdIpfsDesc: 'Opens an IPFS CID (use --save to pin to desktop)',
-                cmdOpenDesc: 'Opens a URL in a new tab or popup window (--win)',
+                cmdOpenDesc: 'Opens an http(s)/ipfs URL in a new tab or popup (--win)',
                 cmdLsDesc: 'Lists folders, installed apps and stored files',
+                cmdCatDesc: 'Prints the contents of a stored text file',
+                cmdFindDesc: 'Searches apps, folders and files by name',
                 cmdRunDesc: 'Launches an installed app, folder or stored file',
-                cmdRmDesc: 'Deletes an app, folder or file from storage',
+                cmdRmDesc: 'Deletes an app, folder or user file from storage',
                 mkdirUsage: '❌ Please specify a folder name (e.g. mkdir Games).',
                 mkdirCreated: '📁 Folder "{name}" created on Desktop.',
                 lsFoldersHeader: "Folders:\n",
                 lsAppsHeader: "Installed Apps:\n",
                 lsFilesHeader: "Stored Files:\n",
                 lsEmpty: 'No folders, apps or files found.',
+                catUsage: '❌ Please specify a stored file name (e.g. cat notes.txt).',
+                findUsage: '❌ Please specify a search term (e.g. find snake).',
                 runUsage: '❌ Please specify an app, folder or file name (e.g. run Neon Snake).',
                 runAppStarted: '🚀 Launched app "{name}"!',
                 runFolderStarted: '📂 Opened folder "{name}"!',
-                runVideoStarted: '🎬 Started video player for "{name}".',
+                runVideoStarted: '🎬 Started media player for "{name}".',
                 runFileStarted: '🚀 Opened file "{name}"!',
                 runNotFound: '❌ "{name}" not found.',
                 rmUsage: '❌ Please specify an app, folder or file name (e.g. rm Neon Snake).',
+                rmProtected: '⛔ "{name}" is a protected system record and cannot be deleted directly.',
                 rmFolderDeleted: '🗑️ Deleted folder "{name}" (items moved back to Desktop).',
                 rmAppDeleted: '🗑️ Deleted app "{name}".',
                 rmFileDeleted: '🗑️ Permanently deleted file "{name}".',
                 rmError: '❌ Error: Could not delete "{name}".',
-                ipfsUsage: '❌ Please provide a CID (e.g. ipfs bafybeig... or ipfs bafybeig... --save).',
+                ipfsUsage: '❌ Please provide a valid CID (e.g. ipfs bafybeig... or ipfs bafybeig... --save).',
                 ipfsOpened: '🌐 Opened IPFS CID: {cid}',
                 ipfsSavedAndOpened: '🌐 Saved to desktop & opened IPFS CID: {cid}',
                 openUsage: '❌ Usage: open <url> [--win] (e.g. open https://github.com/99fk or open example.com --win)',
-                openBlockedProtocol: '⛔ Blocked unsafe URL protocol.',
+                openBlockedProtocol: '⛔ Blocked unsafe or unsupported URL protocol (only http, https, ipfs allowed).',
                 openPopupBlocked: '⚠️ Browser blocked the popup/tab. Please allow popups for Web-OS.',
                 openTabSuccess: '🔗 Opened in new tab: {url}',
                 openWinSuccess: '🪟 Opened in new window: {url}',
@@ -603,10 +758,29 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 bootBtn: 'INITIATE WEB-OS',
                 bootFullscreen: 'Im Vollbild starten',
                 start: '⚡ Start',
+                searchBtn: 'Suche',
+                searchPlaceholder: 'Apps, Ordner, Dateien, Befehle oder ipfs <CID> suchen...',
+                searchNoResults: 'Keine passenden Apps, Ordner oder Dateien.',
+                searchActionIpfs: 'IPFS-CID im Fenster öffnen',
                 startPrograms: 'Programme',
                 submenuFolders: 'Ordner',
                 submenuApps: 'Anwendungen',
                 noSubmenuItems: 'Keine Apps installiert',
+                notes: 'Notizen',
+                newNoteBtn: '＋ Notiz',
+                noteTitlePlaceholder: 'Notiz-Titel...',
+                noteBodyPlaceholder: 'Notizen hier eingeben (wird automatisch in Web-OS gespeichert & beim HTML-Export übernommen)...',
+                noteSaveToDesktopBtn: '💾 Auf Desktop speichern',
+                noteDeleteBtn: '🗑️ Löschen',
+                noteDefaultTitle: 'Unbenannte Notiz',
+                noteSavedDesktop: '„{name}“ auf dem Desktop gespeichert.',
+                confirmDeleteNote: 'Notiz „{name}“ löschen?',
+                viewerSaveBtn: '💾 Datei speichern',
+                viewerCopyBtn: '📋 Kopieren',
+                viewerCopiedBtn: '✅ Kopiert',
+                viewerSaved: 'Datei „{name}“ gespeichert.',
+                viewerZoomFit: 'Anpassen',
+                viewerZoomActual: '100% Größe',
                 settings: 'Einstellungen',
                 systemSettings: 'System-Einstellungen',
                 manageApps: 'Apps verwalten',
@@ -662,15 +836,17 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 folderDesktopRoot: '🖥️ Desktop (Hauptebene)',
                 appCodeLabel: 'HTML-Code',
                 saveAppBtn: '💾 Anwendung speichern',
+                previewAppBtn: '👁 Vorschau',
                 newAppBtn: '＋ Neu',
                 newFolderBtn: '📁 Neuer Ordner',
                 exportAppsBtn: '⬇ JSON exportieren',
                 exportFullBtn: '📦 Gesamte HTML exportieren',
                 importBtn: '⬆ Import (.html / .json)',
-                securityNote: 'Sicherheit: Apps laufen in einem isolierten iframe (mit deaktiviertem Browser-Kontextmenü) ohne direkten Zugriff auf den Web-OS-Speicher.',
+                securityNote: 'Sicherheit: Apps laufen in einem isolierten Sandbox-iframe (mit deaktiviertem Browser-Kontextmenü) ohne Zugriff auf den Web-OS-Speicher.',
                 installedAppsTitle: 'Installierte Anwendungen',
                 noAppsYet: 'Noch keine eigenen Apps angelegt.',
                 editBtn: 'Bearbeiten',
+                duplicateBtn: 'Duplizieren',
                 deleteBtn: 'Löschen',
                 confirmDeleteApp: 'Anwendung "{name}" löschen?',
                 missingNameOrCode: 'Bitte einen Namen und HTML-Code eingeben.',
@@ -682,7 +858,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 appsImported: 'Apps importiert.',
                 singleHtmlImported: 'HTML-Datei "{name}" als Desktop-App installiert.',
                 appLoadError: 'App konnte nicht geladen werden: ',
-                videoLoadError: 'Konnte Video "{name}" nicht laden: ',
+                videoLoadError: 'Konnte Medium "{name}" nicht laden: ',
                 winShrink: 'Fenster verkleinern',
                 winEnlarge: 'Fenster vergrößern',
                 winMinimize: 'Minimieren',
@@ -691,6 +867,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 winClose: 'Schließen',
                 ctxOpen: 'Öffnen',
                 ctxNewFolder: 'Neuer Ordner',
+                ctxNewNote: 'Neue Notiz',
+                ctxQuickSearch: 'Schnellsuche (Strg+K)',
                 ctxRenameFolder: 'Ordner umbenennen',
                 ctxDeleteFolder: 'Ordner löschen (Inhalt behalten)',
                 ctxPinTaskbar: 'In Startleiste anheften',
@@ -705,11 +883,13 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 folderItemsCount: '{count} Element(e)',
                 folderRenameBtn: '✏️ Umbenennen',
                 folderDeleteBtn: '🗑️ Ordner löschen',
-                termWelcome: "Web-OS Terminal v3.4.\nTippe 'help' für verfügbare Befehle.\n----------------------------------------\n",
+                termWelcome: "Web-OS Terminal v3.5.\nTippe 'help' für verfügbare Befehle (↑/↓ Verlauf, Tab Autovervollständigung).\n----------------------------------------\n",
                 termNotFound: "❌ Befehl '{cmd}' nicht gefunden. Tippe 'help'.\n",
                 cmdHelpHeader: "Verfügbare Befehle:\n",
                 cmdHelpDesc: 'Zeigt alle registrierten Befehle an',
                 cmdClsDesc: 'Löscht die Bildschirmausgabe',
+                cmdSysinfoDesc: 'Zeigt System- und Speicherstatistiken an',
+                cmdNotesDesc: 'Öffnet den Notizblock',
                 cmdAppsDesc: 'Öffnet den Manager für eigene HTML-Anwendungen',
                 cmdSettingsDesc: 'Öffnet das System-Einstellungsfenster',
                 cmdSupportDesc: 'Öffnet das Support- & Monero-Spendenfenster',
@@ -717,8 +897,10 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 cmdExportDesc: 'Exportiert komplette HTML-Datei (oder "export json")',
                 cmdClearStorageDesc: 'Leert den Browser-localStorage nach Bestätigung',
                 cmdIpfsDesc: 'Öffnet eine IPFS-CID (mit --save auf Desktop speichern)',
-                cmdOpenDesc: 'Öffnet eine URL in einem neuen Tab oder Fenster (--win)',
+                cmdOpenDesc: 'Öffnet eine http(s)/ipfs-URL im neuen Tab oder Fenster (--win)',
                 cmdLsDesc: 'Listet Ordner, installierte Apps und Dateien auf',
+                cmdCatDesc: 'Gibt den Inhalt einer Textdatei im Terminal aus',
+                cmdFindDesc: 'Sucht Apps, Ordner und Dateien nach Namen',
                 cmdRunDesc: 'Startet eine App, einen Ordner oder eine Datei',
                 cmdRmDesc: 'Löscht eine App, einen Ordner oder eine Datei',
                 mkdirUsage: '❌ Bitte Ordnernamen angeben (z.B. mkdir Spiele).',
@@ -727,22 +909,25 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 lsAppsHeader: "Installierte Apps:\n",
                 lsFilesHeader: "Abgelegte Dateien:\n",
                 lsEmpty: 'Keine Ordner, Apps oder Dateien gefunden.',
+                catUsage: '❌ Bitte Dateinamen angeben (z.B. cat notiz.txt).',
+                findUsage: '❌ Bitte Suchbegriff angeben (z.B. find snake).',
                 runUsage: '❌ Bitte App-, Ordner- oder Dateinamen angeben (z.B. run Neon Snake).',
                 runAppStarted: '🚀 App "{name}" gestartet!',
                 runFolderStarted: '📂 Ordner "{name}" geöffnet!',
-                runVideoStarted: '🎬 Videoplayer für "{name}" gestartet.',
+                runVideoStarted: '🎬 Medienplayer für "{name}" gestartet.',
                 runFileStarted: '🚀 Datei "{name}" gestartet!',
                 runNotFound: '❌ "{name}" nicht gefunden.',
                 rmUsage: '❌ Bitte App-, Ordner- oder Dateinamen angeben (z.B. rm Neon Snake).',
+                rmProtected: '⛔ "{name}" ist eine geschützte Systemdatei und kann nicht direkt gelöscht werden.',
                 rmFolderDeleted: '🗑️ Ordner "{name}" gelöscht (Inhalt wieder auf Desktop).',
                 rmAppDeleted: '🗑️ App "{name}" gelöscht.',
                 rmFileDeleted: '🗑️ Datei "{name}" unwiderruflich gelöscht.',
                 rmError: '❌ Fehler: Konnte "{name}" nicht löschen.',
-                ipfsUsage: '❌ Bitte eine CID angeben (z.B. ipfs bafybeig... oder ipfs bafybeig... --save).',
+                ipfsUsage: '❌ Bitte eine gültige CID angeben (z.B. ipfs bafybeig... oder ipfs bafybeig... --save).',
                 ipfsOpened: '🌐 IPFS-CID geöffnet: {cid}',
                 ipfsSavedAndOpened: '🌐 Gespeichert & geöffnet: {cid}',
                 openUsage: '❌ Nutzung: open <url> [--win] (z.B. open https://github.com/99fk oder open example.com --win)',
-                openBlockedProtocol: '⛔ Unsicheres URL-Protokoll blockiert.',
+                openBlockedProtocol: '⛔ Unsicheres oder nicht unterstütztes Protokoll blockiert (nur http, https, ipfs erlaubt).',
                 openPopupBlocked: '⚠️ Browser hat das neue Fenster/Tab blockiert. Bitte Popups erlauben.',
                 openTabSuccess: '🔗 Im neuen Tab geöffnet: {url}',
                 openWinSuccess: '🪟 Im neuen Fenster geöffnet: {url}',
@@ -755,10 +940,29 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 bootBtn: 'INITIATE WEB-OS',
                 bootFullscreen: 'Iniciar en pantalla completa',
                 start: '⚡ Inicio',
+                searchBtn: 'Buscar',
+                searchPlaceholder: 'Buscar apps, carpetas, archivos o ipfs <CID>...',
+                searchNoResults: 'No se encontraron coincidencias.',
+                searchActionIpfs: 'Abrir CID IPFS en ventana',
                 startPrograms: 'Programas',
                 submenuFolders: 'Carpetas',
                 submenuApps: 'Aplicaciones',
                 noSubmenuItems: 'No hay apps instaladas',
+                notes: 'Notas',
+                newNoteBtn: '＋ Nota',
+                noteTitlePlaceholder: 'Título de la nota...',
+                noteBodyPlaceholder: 'Escribe tus notas aquí (se guardan en Web-OS y en el HTML exportado)...',
+                noteSaveToDesktopBtn: '💾 Guardar en escritorio',
+                noteDeleteBtn: '🗑️ Eliminar',
+                noteDefaultTitle: 'Nota sin título',
+                noteSavedDesktop: 'Guardado "{name}" en el escritorio.',
+                confirmDeleteNote: '¿Eliminar la nota "{name}"?',
+                viewerSaveBtn: '💾 Guardar archivo',
+                viewerCopyBtn: '📋 Copiar',
+                viewerCopiedBtn: '✅ Copiado',
+                viewerSaved: 'Archivo "{name}" guardado.',
+                viewerZoomFit: 'Ajustar',
+                viewerZoomActual: '100%',
                 settings: 'Ajustes',
                 systemSettings: 'Ajustes del sistema',
                 manageApps: 'Gestionar apps',
@@ -814,6 +1018,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 folderDesktopRoot: '🖥️ Escritorio (Raíz)',
                 appCodeLabel: 'Código HTML',
                 saveAppBtn: '💾 Guardar aplicación',
+                previewAppBtn: '👁 Vista previa',
                 newAppBtn: '＋ Nueva',
                 newFolderBtn: '📁 Nueva carpeta',
                 exportAppsBtn: '⬇ Exportar JSON',
@@ -823,6 +1028,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 installedAppsTitle: 'Aplicaciones instaladas',
                 noAppsYet: 'Aún no hay apps personalizadas.',
                 editBtn: 'Editar',
+                duplicateBtn: 'Duplicar',
                 deleteBtn: 'Eliminar',
                 confirmDeleteApp: '¿Eliminar la aplicación "{name}"?',
                 missingNameOrCode: 'Introduce un nombre y código HTML.',
@@ -834,7 +1040,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 appsImported: 'Apps importadas.',
                 singleHtmlImported: 'Archivo HTML "{name}" instalado como app.',
                 appLoadError: 'No se pudo cargar la app: ',
-                videoLoadError: 'No se pudo cargar el video "{name}": ',
+                videoLoadError: 'No se pudo cargar el archivo multimedia "{name}": ',
                 winShrink: 'Reducir ventana',
                 winEnlarge: 'Ampliar ventana',
                 winMinimize: 'Minimizar',
@@ -843,6 +1049,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 winClose: 'Cerrar',
                 ctxOpen: 'Abrir',
                 ctxNewFolder: 'Nueva carpeta',
+                ctxNewNote: 'Nueva nota',
+                ctxQuickSearch: 'Búsqueda rápida (Ctrl+K)',
                 ctxRenameFolder: 'Renombrar carpeta',
                 ctxDeleteFolder: 'Eliminar carpeta (conservar elementos)',
                 ctxPinTaskbar: 'Anclar a la barra',
@@ -857,11 +1065,13 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 folderItemsCount: '{count} elemento(s)',
                 folderRenameBtn: '✏️ Renombrar',
                 folderDeleteBtn: '🗑️ Eliminar carpeta',
-                termWelcome: "Web-OS Terminal v3.4.\nEscribe 'help' para ver los comandos.\n----------------------------------------\n",
+                termWelcome: "Web-OS Terminal v3.5.\nEscribe 'help' para ver los comandos (↑/↓ historial, Tab autocompletar).\n----------------------------------------\n",
                 termNotFound: "❌ Comando '{cmd}' no encontrado. Escribe 'help'.\n",
                 cmdHelpHeader: "Comandos disponibles:\n",
                 cmdHelpDesc: 'Muestra todos los comandos',
                 cmdClsDesc: 'Limpia la terminal',
+                cmdSysinfoDesc: 'Muestra información del sistema y almacenamiento',
+                cmdNotesDesc: 'Abre el bloc de notas rápido',
                 cmdAppsDesc: 'Abre el gestor de apps',
                 cmdSettingsDesc: 'Abre los ajustes del sistema',
                 cmdSupportDesc: 'Abre la ventana de soporte y donación Monero',
@@ -869,8 +1079,10 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 cmdExportDesc: 'Exporta el HTML completo (o "export json")',
                 cmdClearStorageDesc: 'Limpia el localStorage del navegador',
                 cmdIpfsDesc: 'Abre un CID de IPFS (--save para guardar)',
-                cmdOpenDesc: 'Abre una URL en una nueva pestaña o ventana (--win)',
+                cmdOpenDesc: 'Abre una URL http(s)/ipfs en una nueva pestaña o ventana (--win)',
                 cmdLsDesc: 'Lista carpetas, apps y archivos guardados',
+                cmdCatDesc: 'Muestra el contenido de un archivo de texto',
+                cmdFindDesc: 'Busca apps, carpetas y archivos',
                 cmdRunDesc: 'Ejecuta una app, carpeta o archivo',
                 cmdRmDesc: 'Elimina una app, carpeta o archivo',
                 mkdirUsage: '❌ Indica el nombre de la carpeta.',
@@ -879,6 +1091,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 lsAppsHeader: "Apps instaladas:\n",
                 lsFilesHeader: "Archivos guardados:\n",
                 lsEmpty: 'No se encontraron carpetas, apps ni archivos.',
+                catUsage: '❌ Indica el nombre de un archivo.',
+                findUsage: '❌ Indica un término de búsqueda.',
                 runUsage: '❌ Indica el nombre de una app, carpeta o archivo.',
                 runAppStarted: '🚀 App "{name}" iniciada.',
                 runFolderStarted: '📂 Carpeta "{name}" abierta.',
@@ -886,15 +1100,16 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 runFileStarted: '🚀 Archivo "{name}" abierto.',
                 runNotFound: '❌ "{name}" no encontrado.',
                 rmUsage: '❌ Indica el nombre de una app, carpeta o archivo.',
+                rmProtected: '⛔ "{name}" es un archivo protegido del sistema.',
                 rmFolderDeleted: '🗑️ Carpeta "{name}" eliminada.',
                 rmAppDeleted: '🗑️ App "{name}" eliminada.',
                 rmFileDeleted: '🗑️ Archivo "{name}" eliminado.',
                 rmError: '❌ Error al eliminar "{name}".',
-                ipfsUsage: '❌ Indica un CID (ej. ipfs bafybeig...).',
+                ipfsUsage: '❌ Indica un CID válido (ej. ipfs bafybeig...).',
                 ipfsOpened: '🌐 CID IPFS abierto: {cid}',
                 ipfsSavedAndOpened: '🌐 Guardado y abierto CID IPFS: {cid}',
                 openUsage: '❌ Uso: open <url> [--win]',
-                openBlockedProtocol: '⛔ Protocolo de URL no permitido.',
+                openBlockedProtocol: '⛔ Protocolo de URL no permitido (solo http, https, ipfs).',
                 openPopupBlocked: '⚠️ El navegador bloqueó la ventana emergente.',
                 openTabSuccess: '🔗 Abierto en nueva pestaña: {url}',
                 openWinSuccess: '🪟 Abierto en nueva ventana: {url}',
@@ -907,10 +1122,29 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 bootBtn: 'INITIATE WEB-OS',
                 bootFullscreen: 'Démarrer en plein écran',
                 start: '⚡ Démarrer',
+                searchBtn: 'Rechercher',
+                searchPlaceholder: 'Rechercher apps, dossiers, fichiers ou ipfs <CID>...',
+                searchNoResults: 'Aucun résultat correspondant.',
+                searchActionIpfs: 'Ouvrir le CID IPFS',
                 startPrograms: 'Applications',
                 submenuFolders: 'Dossiers',
                 submenuApps: 'Applications',
                 noSubmenuItems: 'Aucune app installée',
+                notes: 'Notes',
+                newNoteBtn: '＋ Note',
+                noteTitlePlaceholder: 'Titre de la note...',
+                noteBodyPlaceholder: 'Écrivez vos notes ici (sauvegardées dans Web-OS et dans l’export HTML)...',
+                noteSaveToDesktopBtn: '💾 Enregistrer sur le bureau',
+                noteDeleteBtn: '🗑️ Supprimer',
+                noteDefaultTitle: 'Note sans titre',
+                noteSavedDesktop: '« {name} » enregistré sur le bureau.',
+                confirmDeleteNote: 'Supprimer la note « {name} » ?',
+                viewerSaveBtn: '💾 Enregistrer',
+                viewerCopyBtn: '📋 Copier',
+                viewerCopiedBtn: '✅ Copié',
+                viewerSaved: 'Fichier « {name} » enregistré.',
+                viewerZoomFit: 'Ajuster',
+                viewerZoomActual: '100%',
                 settings: 'Paramètres',
                 systemSettings: 'Paramètres système',
                 manageApps: 'Gérer les apps',
@@ -966,6 +1200,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 folderDesktopRoot: '🖥️ Bureau (Racine)',
                 appCodeLabel: 'Code HTML',
                 saveAppBtn: '💾 Enregistrer l’app',
+                previewAppBtn: '👁 Aperçu',
                 newAppBtn: '＋ Nouveau',
                 newFolderBtn: '📁 Nouveau dossier',
                 exportAppsBtn: '⬇ Exporter JSON',
@@ -975,6 +1210,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 installedAppsTitle: 'Applications installées',
                 noAppsYet: 'Aucune application personnalisée.',
                 editBtn: 'Modifier',
+                duplicateBtn: 'Dupliquer',
                 deleteBtn: 'Supprimer',
                 confirmDeleteApp: 'Supprimer l’application "{name}" ?',
                 missingNameOrCode: 'Veuillez saisir un nom et du code HTML.',
@@ -986,7 +1222,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 appsImported: 'Applications importées.',
                 singleHtmlImported: 'Fichier HTML "{name}" installé comme application.',
                 appLoadError: 'Impossible de charger l’app : ',
-                videoLoadError: 'Impossible de charger la vidéo "{name}" : ',
+                videoLoadError: 'Impossible de charger le média "{name}" : ',
                 winShrink: 'Réduire la taille',
                 winEnlarge: 'Agrandir la taille',
                 winMinimize: 'Réduire',
@@ -995,6 +1231,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 winClose: 'Fermer',
                 ctxOpen: 'Ouvrir',
                 ctxNewFolder: 'Nouveau dossier',
+                ctxNewNote: 'Nouvelle note',
+                ctxQuickSearch: 'Recherche rapide (Ctrl+K)',
                 ctxRenameFolder: 'Renommer le dossier',
                 ctxDeleteFolder: 'Supprimer le dossier (garder le contenu)',
                 ctxPinTaskbar: 'Épingler à la barre',
@@ -1009,11 +1247,13 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 folderItemsCount: '{count} élément(s)',
                 folderRenameBtn: '✏️ Renommer',
                 folderDeleteBtn: '🗑️ Supprimer le dossier',
-                termWelcome: "Web-OS Terminal v3.4.\nTapez 'help' pour les commandes disponibles.\n----------------------------------------\n",
+                termWelcome: "Web-OS Terminal v3.5.\nTapez 'help' pour les commandes disponibles (↑/↓ historique, Tab complétion).\n----------------------------------------\n",
                 termNotFound: "❌ Commande '{cmd}' introuvable. Tapez 'help'.\n",
                 cmdHelpHeader: "Commandes disponibles :\n",
                 cmdHelpDesc: 'Affiche toutes les commandes',
                 cmdClsDesc: 'Efface le terminal',
+                cmdSysinfoDesc: 'Affiche les infos système et stockage',
+                cmdNotesDesc: 'Ouvre le bloc-notes rapide',
                 cmdAppsDesc: 'Ouvre le gestionnaire d’apps',
                 cmdSettingsDesc: 'Ouvre les paramètres système',
                 cmdSupportDesc: 'Ouvre la fenêtre Support et don Monero',
@@ -1021,8 +1261,10 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 cmdExportDesc: 'Exporte le HTML complet (ou "export json")',
                 cmdClearStorageDesc: 'Vide le localStorage du navigateur',
                 cmdIpfsDesc: 'Ouvre un CID IPFS (--save pour épingler)',
-                cmdOpenDesc: 'Ouvre une URL dans un nouvel onglet ou une fenêtre (--win)',
+                cmdOpenDesc: 'Ouvre une URL http(s)/ipfs dans un nouvel onglet ou une fenêtre (--win)',
                 cmdLsDesc: 'Liste les dossiers, apps et fichiers stockés',
+                cmdCatDesc: 'Affiche le contenu d’un fichier texte',
+                cmdFindDesc: 'Recherche des apps, dossiers et fichiers',
                 cmdRunDesc: 'Lance une app, un dossier ou un fichier',
                 cmdRmDesc: 'Supprime une app, un dossier ou un fichier',
                 mkdirUsage: '❌ Indiquez le nom du dossier.',
@@ -1031,6 +1273,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 lsAppsHeader: "Apps installées :\n",
                 lsFilesHeader: "Fichiers stockés :\n",
                 lsEmpty: 'Aucun dossier, app ou fichier trouvé.',
+                catUsage: '❌ Indiquez le nom d’un fichier.',
+                findUsage: '❌ Indiquez un terme de recherche.',
                 runUsage: '❌ Indiquez le nom d’une app, d’un dossier ou d’un fichier.',
                 runAppStarted: '🚀 App "{name}" lancée !',
                 runFolderStarted: '📂 Dossier "{name}" ouvert !',
@@ -1038,15 +1282,16 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 runFileStarted: '🚀 Fichier "{name}" ouvert !',
                 runNotFound: '❌ "{name}" introuvable.',
                 rmUsage: '❌ Indiquez le nom d’une app, d’un dossier ou d’un fichier.',
+                rmProtected: '⛔ "{name}" est un fichier système protégé.',
                 rmFolderDeleted: '🗑️ Dossier "{name}" supprimé.',
                 rmAppDeleted: '🗑️ App "{name}" supprimée.',
                 rmFileDeleted: '🗑️ Fichier "{name}" supprimé.',
                 rmError: '❌ Erreur lors de la suppression de "{name}".',
-                ipfsUsage: '❌ Indiquez un CID (ex. ipfs bafybeig...).',
+                ipfsUsage: '❌ Indiquez un CID valide (ex. ipfs bafybeig...).',
                 ipfsOpened: '🌐 CID IPFS ouvert : {cid}',
                 ipfsSavedAndOpened: '🌐 Enregistré et ouvert CID IPFS : {cid}',
                 openUsage: '❌ Utilisation : open <url> [--win]',
-                openBlockedProtocol: '⛔ Protocole URL non autorisé.',
+                openBlockedProtocol: '⛔ Protocole URL non autorisé (seuls http, https, ipfs sont permis).',
                 openPopupBlocked: '⚠️ Le navigateur a bloqué la fenêtre contextuelle.',
                 openTabSuccess: '🔗 Ouvert dans un nouvel onglet : {url}',
                 openWinSuccess: '🪟 Ouvert dans une nouvelle fenêtre : {url}',
@@ -1059,10 +1304,29 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 bootBtn: 'INITIATE WEB-OS',
                 bootFullscreen: 'Tam ekranda başlat',
                 start: '⚡ Başlat',
+                searchBtn: 'Ara',
+                searchPlaceholder: 'Uygulama, klasör, dosya veya ipfs <CID> ara...',
+                searchNoResults: 'Eşleşen sonuç bulunamadı.',
+                searchActionIpfs: 'IPFS CID pencere içinde aç',
                 startPrograms: 'Uygulamalar',
                 submenuFolders: 'Klasörler',
                 submenuApps: 'Uygulamalar',
                 noSubmenuItems: 'Yüklü uygulama yok',
+                notes: 'Notlar',
+                newNoteBtn: '＋ Not',
+                noteTitlePlaceholder: 'Not başlığı...',
+                noteBodyPlaceholder: 'Notlarınızı buraya yazın (Web-OS içinde saklanır ve HTML dışa aktarmaya dahildir)...',
+                noteSaveToDesktopBtn: '💾 Masaüstüne Kaydet',
+                noteDeleteBtn: '🗑️ Sil',
+                noteDefaultTitle: 'Başlıksız Not',
+                noteSavedDesktop: '"{name}" masaüstüne kaydedildi.',
+                confirmDeleteNote: '"{name}" notu silinsin mi?',
+                viewerSaveBtn: '💾 Dosyayı Kaydet',
+                viewerCopyBtn: '📋 Kopyala',
+                viewerCopiedBtn: '✅ Kopyalandı',
+                viewerSaved: '"{name}" dosyası kaydedildi.',
+                viewerZoomFit: 'Sığdır',
+                viewerZoomActual: '%100 Boyut',
                 settings: 'Ayarlar',
                 systemSettings: 'Sistem Ayarları',
                 manageApps: 'Uygulamaları Yönet',
@@ -1118,6 +1382,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 folderDesktopRoot: '🖥️ Masaüstü (Ana Dizin)',
                 appCodeLabel: 'HTML Kodu',
                 saveAppBtn: '💾 Uygulamayı Kaydet',
+                previewAppBtn: '👁 Önizleme',
                 newAppBtn: '＋ Yeni',
                 newFolderBtn: '📁 Yeni Klasör',
                 exportAppsBtn: '⬇ JSON Dışa Aktar',
@@ -1127,6 +1392,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 installedAppsTitle: 'Yüklü Uygulamalar',
                 noAppsYet: 'Henüz özel uygulama oluşturulmadı.',
                 editBtn: 'Düzenle',
+                duplicateBtn: 'Çoğalt',
                 deleteBtn: 'Sil',
                 confirmDeleteApp: '"{name}" uygulaması silinsin mi?',
                 missingNameOrCode: 'Lütfen bir ad ve HTML kodu girin.',
@@ -1138,7 +1404,7 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 appsImported: 'Uygulamalar içe aktarıldı.',
                 singleHtmlImported: '"{name}" HTML dosyası masaüstü uygulaması olarak yüklendi.',
                 appLoadError: 'Uygulama yüklenemedi: ',
-                videoLoadError: '"{name}" videosu yüklenemedi: ',
+                videoLoadError: '"{name}" medyası yüklenemedi: ',
                 winShrink: 'Pencereyi küçült',
                 winEnlarge: 'Pencereyi büyüt',
                 winMinimize: 'Simge durumuna küçült',
@@ -1147,6 +1413,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 winClose: 'Kapat',
                 ctxOpen: 'Aç',
                 ctxNewFolder: 'Yeni Klasör',
+                ctxNewNote: 'Yeni Not',
+                ctxQuickSearch: 'Hızlı Arama (Ctrl+K)',
                 ctxRenameFolder: 'Klasörü Yeniden Adlandır',
                 ctxDeleteFolder: 'Klasörü Sil (öğeleri koru)',
                 ctxPinTaskbar: 'Görev Çubuğuna Sabitle',
@@ -1161,11 +1429,13 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 folderItemsCount: '{count} öğe',
                 folderRenameBtn: '✏️ Yeniden Adlandır',
                 folderDeleteBtn: '🗑️ Klasörü Sil',
-                termWelcome: "Web-OS Terminal v3.4.\nKomutları görmek için 'help' yazın.\n----------------------------------------\n",
+                termWelcome: "Web-OS Terminal v3.5.\nKomutları görmek için 'help' yazın (↑/↓ geçmiş, Tab tamamlama).\n----------------------------------------\n",
                 termNotFound: "❌ '{cmd}' komutu bulunamadı. 'help' yazın.\n",
                 cmdHelpHeader: "Kullanılabilir komutlar:\n",
                 cmdHelpDesc: 'Tüm kayıtlı komutları gösterir',
                 cmdClsDesc: 'Terminal ekranını temizler',
+                cmdSysinfoDesc: 'Sistem ve depolama istatistiklerini gösterir',
+                cmdNotesDesc: 'Hızlı Notlar penceresini açar',
                 cmdAppsDesc: 'Uygulama yöneticisini açar',
                 cmdSettingsDesc: 'Sistem ayarlarını açar',
                 cmdSupportDesc: 'Destek ve Monero bağış penceresini açar',
@@ -1173,8 +1443,10 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 cmdExportDesc: 'Tam bağımsız HTML dışa aktarır (veya "export json")',
                 cmdClearStorageDesc: 'Tarayıcı localStorage alanını temizler',
                 cmdIpfsDesc: 'Bir IPFS CID açar (masaüstüne eklemek için --save)',
-                cmdOpenDesc: 'Bir URL adresini yeni sekmede veya pencerede açar (--win)',
+                cmdOpenDesc: 'Bir http(s)/ipfs URL adresini yeni sekmede veya pencerede açar (--win)',
                 cmdLsDesc: 'Klasörleri, yüklü uygulamaları ve dosyaları listeler',
+                cmdCatDesc: 'Bir metin dosyasının içeriğini yazdırır',
+                cmdFindDesc: 'Uygulama, klasör ve dosyalarda arama yapar',
                 cmdRunDesc: 'Bir uygulamayı, klasörü veya dosyayı başlatır',
                 cmdRmDesc: 'Bir uygulamayı, klasörü veya dosyayı siler',
                 mkdirUsage: '❌ Lütfen bir klasör adı belirtin.',
@@ -1183,6 +1455,8 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 lsAppsHeader: "Yüklü Uygulamalar:\n",
                 lsFilesHeader: "Kayıtlı Dosyalar:\n",
                 lsEmpty: 'Klasör, uygulama veya dosya bulunamadı.',
+                catUsage: '❌ Lütfen bir dosya adı belirtin.',
+                findUsage: '❌ Lütfen bir arama terimi girin.',
                 runUsage: '❌ Lütfen bir uygulama, klasör veya dosya adı belirtin.',
                 runAppStarted: '🚀 "{name}" başlatıldı!',
                 runFolderStarted: '📂 "{name}" klasörü açıldı!',
@@ -1190,15 +1464,16 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 runFileStarted: '🚀 "{name}" açıldı!',
                 runNotFound: '❌ "{name}" bulunamadı.',
                 rmUsage: '❌ Lütfen bir uygulama, klasör veya dosya adı belirtin.',
+                rmProtected: '⛔ "{name}" korumalı bir sistem dosyasıdır ve doğrudan silinemez.',
                 rmFolderDeleted: '🗑️ "{name}" klasörü silindi.',
                 rmAppDeleted: '🗑️ "{name}" uygulaması silindi.',
                 rmFileDeleted: '🗑️ "{name}" dosyası silindi.',
                 rmError: '❌ "{name}" silinemedi.',
-                ipfsUsage: '❌ Lütfen bir CID girin (örn. ipfs bafybeig...).',
+                ipfsUsage: '❌ Lütfen geçerli bir CID girin (örn. ipfs bafybeig...).',
                 ipfsOpened: '🌐 IPFS CID açıldı: {cid}',
                 ipfsSavedAndOpened: '🌐 Kaydedildi ve açıldı: {cid}',
                 openUsage: '❌ Kullanım: open <url> [--win]',
-                openBlockedProtocol: '⛔ Güvenli olmayan URL protokolü engellendi.',
+                openBlockedProtocol: '⛔ Güvenli olmayan URL protokolü engellendi (yalnızca http, https, ipfs).',
                 openPopupBlocked: '⚠️ Tarayıcı açılır pencereyi engelledi.',
                 openTabSuccess: '🔗 Yeni sekmede açıldı: {url}',
                 openWinSuccess: '🪟 Yeni pencerede açıldı: {url}',
@@ -1215,6 +1490,15 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
                 str = str.replaceAll(`{${k}}`, v);
             }
             return str;
+        }
+
+        function escapeHtmlAttr(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
         }
 
         // ==========================================
@@ -1237,12 +1521,13 @@ along with this program.  If not, see <https://www.gnu.org/licenses/>.
         }
 
         // ==========================================
-        // 🌐 IPFS HTML WRAPPER GENERATOR
+        // 🌐 IPFS HTML WRAPPER GENERATOR (HARDENED)
         // ==========================================
         function buildIpfsWrapperHtml(rawCidInput) {
             let cid = String(rawCidInput || '').trim();
             cid = cid.replace(/^https?:\/\/[^/]+\/ipfs\//i, '').replace(/^ipfs:\/\//i, '').replace(/^\/+/, '');
-            if (!cid) return null;
+            if (!cid || !/^[^\s"'<>\\`]+$/.test(cid)) return null;
+            const safeCidAttr = escapeHtmlAttr(cid);
             const html = `<html>
 <head>
 <meta charset="UTF-8">
@@ -1263,7 +1548,7 @@ display: block;
 </style>
 </head>
 <body>
-<iframe src="http://127.0.0.1:8080/ipfs/${cid}"></iframe>
+<iframe src="http://127.0.0.1:8080/ipfs/${safeCidAttr}" referrerpolicy="no-referrer"></iframe>
 ${NO_CONTEXTMENU_SCRIPT}
 </body>
 </html>`;
@@ -1277,7 +1562,9 @@ ${NO_CONTEXTMENU_SCRIPT}
             terminal: `<svg viewBox="0 0 24 24"><path d="M20,4H4C2.89,4 2,4.89 2,6V18C2,19.1 2.89,20 4,20H20C21.1,20 22,19.1 22,18V6C22,4.89 21.1,4 20,4ZM12,18H4V16H12V18ZM19.29,10.71L15.71,14.29C15.53,14.47 15.28,14.59 15,14.59C14.72,14.59 14.47,14.47 14.29,14.29L12.88,12.88L16.41,9.34L12.88,5.81L14.29,4.4L19.29,9.4C19.68,9.79 19.68,10.32 19.29,10.71Z"/></svg>`,
             settings: `<svg viewBox="0 0 24 24"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.73,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94Z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>`,
             file: `<svg viewBox="0 0 24 24"><path d="M14,2H6C4.9,2 4.01,2.9 4.01,4L4,20C4,21.1 4.89,22 5.99,22H18C19.1,22 20,21.1 20,20V8L14,2ZM13,9V3.5L18.5,9H13Z"/></svg>`,
-            video: `<svg viewBox="0 0 24 24"><path d="M18,4L20,8H17L15,4H13L15,8H12L10,4H8L10,8H7L5,4H4C2.9,4 2.01,4.9 2.01,6L2,18C2,19.1 2.9,20 4,20H20C21.1,20 22,19.1 22,18V6C22,4.89 21.1,4 20,4H18Z"/></svg>`
+            video: `<svg viewBox="0 0 24 24"><path d="M18,4L20,8H17L15,4H13L15,8H12L10,4H8L10,8H7L5,4H4C2.9,4 2.01,4.9 2.01,6L2,18C2,19.1 2.9,20 4,20H20C21.1,20 22,19.1 22,18V6C22,4.89 21.1,4 20,4H18Z"/></svg>`,
+            audio: `<svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>`,
+            image: `<svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>`
         };
 
         // ==========================================
@@ -1304,6 +1591,7 @@ code{background:#161b26;color:#00ff88;padding:2px 6px;border-radius:4px}
 <strong>Quick Start:</strong>
 <ul>
 <li><strong>Portable HTML Export:</strong> Click <em>Export Full HTML</em> in Manage Apps or Settings to save the entire Web-OS with all installed apps &amp; files inside one HTML file, then clear <code>localStorage</code> anytime.</li>
+<li><strong>Quick Launcher:</strong> Press <code>Ctrl+K</code> (or click <em>Search</em> in the taskbar) to jump to any app, folder, file or <code>ipfs &lt;CID&gt;</code>.</li>
 <li><strong>Folders &amp; Pinning:</strong> Right-click the desktop to create folders, drag apps into folders, or pin favorites to the taskbar.</li>
 <li><strong>IPFS Apps:</strong> Pin decentralized apps via CID (<code>127.0.0.1:8080/ipfs/{CID}</code>) in Manage Apps or via <code>ipfs &lt;CID&gt;</code> in Terminal.</li>
 <li><strong>Remembered Windows:</strong> Resize any window edge/corner or use <code>−</code> / <code>+</code> — Web-OS remembers its size next time.</li>
@@ -1428,10 +1716,15 @@ ${NO_CONTEXTMENU_SCRIPT}
         const CONFIG_FILE = 'sys_config.json';
         const APPS_FILE = 'webos_apps.json';
         const FOLDERS_FILE = 'webos_folders.json';
+        const NOTES_FILE = 'webos_notes.json';
         const APP_FILE_PREFIX = 'webos_app_';
         let installedApps = [];
         let installedFolders = [];
         const singletonWindows = {};
+
+        function isSystemFileName(name) {
+            return name === CONFIG_FILE || name === APPS_FILE || name === FOLDERS_FILE || name === NOTES_FILE || name.startsWith(APP_FILE_PREFIX);
+        }
 
         window.OS = {
             commands: {},
@@ -1491,6 +1784,10 @@ ${NO_CONTEXTMENU_SCRIPT}
                         throw e;
                     }
                 }
+            },
+
+            hasFile(name) {
+                return this._getRawRecord(name) !== null;
             },
 
             async hydrateFromEmbeddedSnapshotIfNeeded() {
@@ -1641,6 +1938,15 @@ ${NO_CONTEXTMENU_SCRIPT}
                     cloneCtx.removeAttribute('style');
                 }
 
+                const cloneQl = docClone.querySelector('#quickLauncher');
+                if (cloneQl) {
+                    cloneQl.classList.remove('visible');
+                    const qlIn = cloneQl.querySelector('#qlInput');
+                    if (qlIn) qlIn.value = '';
+                    const qlRes = cloneQl.querySelector('#qlResults');
+                    if (qlRes) qlRes.innerHTML = '';
+                }
+
                 let stateScript = docClone.querySelector('#webos-embedded-state');
                 if (!stateScript) {
                     stateScript = document.createElement('script');
@@ -1698,7 +2004,6 @@ ${NO_CONTEXTMENU_SCRIPT}
                             return await this.importBackupData(data);
                         }
                     }
-                    // Fallback: import a standalone single-app HTML file directly onto the desktop
                     const titleEl = parsedDoc.querySelector('title');
                     const rawName = (titleEl && titleEl.textContent.trim()) || file.name.replace(/\.html?$/i, '');
                     const appName = rawName.slice(0, 48) || 'HTML App';
@@ -1806,7 +2111,10 @@ ${NO_CONTEXTMENU_SCRIPT}
             document.getElementById('bootBtn').textContent = t('bootBtn');
             document.getElementById('bootFullscreenLabel').textContent = t('bootFullscreen');
             document.getElementById('startBtn').textContent = t('start');
+            document.getElementById('searchTaskLabel').textContent = t('searchBtn');
+            document.getElementById('qlInput').placeholder = t('searchPlaceholder');
             document.getElementById('menuProgramsLabel').textContent = t('startPrograms');
+            document.getElementById('menuNotesLabel').textContent = t('notes');
             document.getElementById('menuSettingsLabel').textContent = t('settings');
             document.getElementById('menuAppsLabel').textContent = t('manageApps');
             document.getElementById('menuTerminalLabel').textContent = t('terminal');
@@ -1893,6 +2201,189 @@ ${NO_CONTEXTMENU_SCRIPT}
         }, 1000);
 
         // ==========================================
+        // 🔍 QUICK LAUNCHER / SPOTLIGHT (CTRL+K)
+        // ==========================================
+        const quickLauncherEl = document.getElementById('quickLauncher');
+        const qlInputEl = document.getElementById('qlInput');
+        const qlResultsEl = document.getElementById('qlResults');
+        let qlCurrentItems = [];
+        let qlSelectedIndex = 0;
+
+        function buildQuickLauncherItems(query) {
+            const q = String(query || '').trim();
+            const lower = q.toLowerCase();
+            const items = [];
+
+            // Direct IPFS CID launch if user types "ipfs <cid>" or raw CID
+            const ipfsMatch = q.match(/^ipfs\s+(.+)$/i) || (/^(Qm[1-9A-HJ-NP-Za-km-z]{44,}|bafy[a-zA-Z0-9]{20,})(\/.*)?$/.test(q) ? [q, q] : null);
+            if (ipfsMatch) {
+                const parsed = buildIpfsWrapperHtml(ipfsMatch[1]);
+                if (parsed) {
+                    items.push({
+                        icon: '🌐',
+                        title: `IPFS: ${parsed.cid}`,
+                        sub: t('searchActionIpfs'),
+                        action: () => openAppWindow(`IPFS: ${parsed.cid.slice(0, 10)}…`, parsed.html, 'ipfs:' + parsed.cid)
+                    });
+                }
+            }
+
+            for (const app of installedApps) {
+                if (!lower || app.name.toLowerCase().includes(lower)) {
+                    const parent = isItemInAnyFolder('app', app.id);
+                    items.push({
+                        icon: app.icon || '🧩',
+                        title: app.name,
+                        sub: parent ? `📁 ${parent.name}` : t('submenuApps'),
+                        action: () => openInstalledApp(app.id)
+                    });
+                }
+            }
+
+            for (const fld of installedFolders) {
+                if (!lower || fld.name.toLowerCase().includes(lower)) {
+                    items.push({
+                        icon: fld.icon || '📁',
+                        title: fld.name,
+                        sub: t('submenuFolders'),
+                        action: () => openFolderWindow(fld.id)
+                    });
+                }
+            }
+
+            const userFiles = OS.listFiles().filter(n => !isSystemFileName(n));
+            for (const fileName of userFiles) {
+                if (!lower || fileName.toLowerCase().includes(lower)) {
+                    const parent = isItemInAnyFolder('file', fileName);
+                    items.push({
+                        icon: '📄',
+                        title: fileName,
+                        sub: parent ? `📁 ${parent.name}` : 'File',
+                        action: () => openStoredFile(fileName)
+                    });
+                }
+            }
+
+            const sysActions = [
+                { icon: '📝', title: t('notes'), sub: 'System', keywords: 'notes scratchpad editor notizen', action: () => openNotesWindow() },
+                { icon: '🧩', title: t('manageApps'), sub: 'System', keywords: 'apps manager install ipfs html', action: () => openAppManager() },
+                { icon: '📟', title: t('terminal'), sub: 'System', keywords: 'terminal shell console cmd', action: () => openTerminalWindow() },
+                { icon: '⚙️', title: t('settings'), sub: 'System', keywords: 'settings config language theme', action: () => openSettingsWindow() },
+                { icon: '📁', title: t('ctxNewFolder'), sub: 'Action', keywords: 'mkdir folder ordner', action: () => createNewFolderInteractive() },
+                { icon: '📦', title: t('exportHtmlBtn'), sub: 'Action', keywords: 'export html snapshot backup', action: () => OS.exportFullHtml() },
+                { icon: '💜', title: t('support'), sub: 'System', keywords: 'support donate monero xmr', action: () => openSupportWindow() }
+            ];
+
+            for (const act of sysActions) {
+                if (!lower || act.title.toLowerCase().includes(lower) || act.keywords.includes(lower)) {
+                    items.push(act);
+                }
+            }
+
+            return items;
+        }
+
+        function renderQuickLauncherResults() {
+            qlResultsEl.replaceChildren();
+            qlCurrentItems = buildQuickLauncherItems(qlInputEl.value);
+            if (qlSelectedIndex >= qlCurrentItems.length) qlSelectedIndex = 0;
+
+            if (!qlCurrentItems.length) {
+                const empty = document.createElement('div');
+                empty.className = 'ql-empty';
+                empty.textContent = t('searchNoResults');
+                qlResultsEl.appendChild(empty);
+                return;
+            }
+
+            qlCurrentItems.forEach((item, idx) => {
+                const row = document.createElement('div');
+                row.className = 'ql-item' + (idx === qlSelectedIndex ? ' selected' : '');
+                const ico = document.createElement('span');
+                ico.className = 'ql-item-icon';
+                ico.textContent = item.icon;
+                const title = document.createElement('span');
+                title.className = 'ql-item-title';
+                title.textContent = item.title;
+                const sub = document.createElement('span');
+                sub.className = 'ql-item-sub';
+                sub.textContent = item.sub;
+                row.append(ico, title, sub);
+                row.onmouseenter = () => {
+                    qlSelectedIndex = idx;
+                    qlResultsEl.querySelectorAll('.ql-item').forEach((el, i) => el.classList.toggle('selected', i === idx));
+                };
+                row.onclick = () => {
+                    closeQuickLauncher();
+                    item.action();
+                };
+                qlResultsEl.appendChild(row);
+            });
+        }
+
+        function openQuickLauncher() {
+            closeStartMenu();
+            closeContextMenu();
+            qlInputEl.value = '';
+            qlSelectedIndex = 0;
+            quickLauncherEl.classList.add('visible');
+            renderQuickLauncherResults();
+            setTimeout(() => qlInputEl.focus(), 10);
+        }
+
+        function closeQuickLauncher() {
+            quickLauncherEl.classList.remove('visible');
+        }
+
+        quickLauncherEl.addEventListener('click', (e) => {
+            if (e.target === quickLauncherEl) closeQuickLauncher();
+        });
+
+        qlInputEl.addEventListener('input', () => {
+            qlSelectedIndex = 0;
+            renderQuickLauncherResults();
+        });
+
+        qlInputEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                e.preventDefault();
+                closeQuickLauncher();
+            } else if (e.key === 'ArrowDown') {
+                e.preventDefault();
+                if (qlCurrentItems.length) {
+                    qlSelectedIndex = (qlSelectedIndex + 1) % qlCurrentItems.length;
+                    renderQuickLauncherResults();
+                }
+            } else if (e.key === 'ArrowUp') {
+                e.preventDefault();
+                if (qlCurrentItems.length) {
+                    qlSelectedIndex = (qlSelectedIndex - 1 + qlCurrentItems.length) % qlCurrentItems.length;
+                    renderQuickLauncherResults();
+                }
+            } else if (e.key === 'Enter') {
+                e.preventDefault();
+                const chosen = qlCurrentItems[qlSelectedIndex];
+                if (chosen) {
+                    closeQuickLauncher();
+                    chosen.action();
+                }
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+                if (document.getElementById('bootScreen').style.display !== 'none') return;
+                e.preventDefault();
+                if (quickLauncherEl.classList.contains('visible')) closeQuickLauncher();
+                else openQuickLauncher();
+            } else if (e.key === 'Escape') {
+                closeQuickLauncher();
+                closeStartMenu();
+                closeContextMenu();
+            }
+        });
+
+        // ==========================================
         // 📜 START MENU & PROGRAMS SUBMENU
         // ==========================================
         const startMenuEl = document.getElementById('startMenu');
@@ -1972,6 +2463,7 @@ ${NO_CONTEXTMENU_SCRIPT}
 
         function toggleStartMenu() {
             closeContextMenu();
+            closeQuickLauncher();
             if (startMenuEl.style.display === 'block') {
                 closeStartMenu();
             } else {
@@ -1990,6 +2482,160 @@ ${NO_CONTEXTMENU_SCRIPT}
         startMenuEl.querySelectorAll('.menu-item:not(#startProgramsItem)').forEach(el => {
             el.addEventListener('mouseenter', hideStartSubmenu);
         });
+
+        // ==========================================
+        // 📝 BUILT-IN QUICK NOTES / SCRATCHPAD
+        // ==========================================
+        async function openNotesWindow() {
+            if (singletonWindows.notes && document.body.contains(singletonWindows.notes)) {
+                focusWindow(singletonWindows.notes);
+                return;
+            }
+
+            let notes = [];
+            try {
+                notes = JSON.parse(await OS.readFile(NOTES_FILE));
+                if (!Array.isArray(notes)) notes = [];
+            } catch (_) {
+                notes = [];
+            }
+
+            if (!notes.length) {
+                notes.push({
+                    id: 'note_' + Date.now().toString(36),
+                    title: t('noteDefaultTitle'),
+                    body: '',
+                    updatedAt: new Date().toLocaleString()
+                });
+            }
+
+            let activeId = notes[0].id;
+            const persistNotes = async () => {
+                await OS.saveFile(NOTES_FILE, JSON.stringify(notes, null, 2));
+            };
+
+            const root = document.createElement('div');
+            root.className = 'notes-layout';
+            root.innerHTML = `
+                <div class="notes-sidebar">
+                    <div class="notes-side-top">
+                        <button id="note-add-btn">${t('newNoteBtn')}</button>
+                    </div>
+                    <div class="notes-list" id="notes-list"></div>
+                </div>
+                <div class="notes-main">
+                    <div class="viewer-bar">
+                        <div class="viewer-bar-group">
+                            <button id="note-to-desktop-btn">${t('noteSaveToDesktopBtn')}</button>
+                        </div>
+                        <div class="viewer-bar-group">
+                            <button id="note-del-btn">${t('noteDeleteBtn')}</button>
+                        </div>
+                    </div>
+                    <input class="notes-title-input" id="note-title" placeholder="${t('noteTitlePlaceholder')}">
+                    <textarea class="viewer-textarea" id="note-body" placeholder="${t('noteBodyPlaceholder')}"></textarea>
+                </div>
+            `;
+
+            const listEl = root.querySelector('#notes-list');
+            const titleEl = root.querySelector('#note-title');
+            const bodyEl = root.querySelector('#note-body');
+
+            const getActive = () => notes.find(n => n.id === activeId) || notes[0];
+
+            const renderNotesList = () => {
+                listEl.replaceChildren();
+                for (const n of notes) {
+                    const item = document.createElement('div');
+                    item.className = 'note-item' + (n.id === activeId ? ' active' : '');
+                    const tDiv = document.createElement('div');
+                    tDiv.className = 'note-item-title';
+                    tDiv.textContent = n.title || t('noteDefaultTitle');
+                    const dDiv = document.createElement('div');
+                    dDiv.className = 'note-item-date';
+                    dDiv.textContent = n.updatedAt || '';
+                    item.append(tDiv, dDiv);
+                    item.onclick = () => {
+                        activeId = n.id;
+                        loadActiveNote();
+                        renderNotesList();
+                    };
+                    listEl.appendChild(item);
+                }
+            };
+
+            const loadActiveNote = () => {
+                const cur = getActive();
+                if (!cur) return;
+                activeId = cur.id;
+                titleEl.value = cur.title;
+                bodyEl.value = cur.body;
+            };
+
+            let saveTimer = null;
+            const scheduleSave = () => {
+                const cur = getActive();
+                if (!cur) return;
+                cur.title = titleEl.value.trim() || t('noteDefaultTitle');
+                cur.body = bodyEl.value;
+                cur.updatedAt = new Date().toLocaleTimeString();
+                renderNotesList();
+                clearTimeout(saveTimer);
+                saveTimer = setTimeout(() => { persistNotes().catch(() => {}); }, 200);
+            };
+
+            titleEl.addEventListener('input', scheduleSave);
+            bodyEl.addEventListener('input', scheduleSave);
+
+            root.querySelector('#note-add-btn').onclick = async () => {
+                const n = {
+                    id: 'note_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5),
+                    title: t('noteDefaultTitle'),
+                    body: '',
+                    updatedAt: new Date().toLocaleTimeString()
+                };
+                notes.unshift(n);
+                activeId = n.id;
+                await persistNotes();
+                loadActiveNote();
+                renderNotesList();
+                titleEl.focus();
+                titleEl.select();
+            };
+
+            root.querySelector('#note-del-btn').onclick = async () => {
+                const cur = getActive();
+                if (!cur) return;
+                if (!confirm(t('confirmDeleteNote', { name: cur.title }))) return;
+                notes = notes.filter(n => n.id !== cur.id);
+                if (!notes.length) {
+                    notes.push({
+                        id: 'note_' + Date.now().toString(36),
+                        title: t('noteDefaultTitle'),
+                        body: '',
+                        updatedAt: new Date().toLocaleTimeString()
+                    });
+                }
+                activeId = notes[0].id;
+                await persistNotes();
+                loadActiveNote();
+                renderNotesList();
+            };
+
+            root.querySelector('#note-to-desktop-btn').onclick = async () => {
+                const cur = getActive();
+                if (!cur) return;
+                const safeBase = (cur.title || 'note').replace(/[\\/:*?"<>|]/g, '_').slice(0, 40) || 'note';
+                const fileName = safeBase.endsWith('.txt') || safeBase.endsWith('.md') ? safeBase : `${safeBase}.txt`;
+                await OS.saveFile(fileName, cur.body);
+                await refreshDesktop();
+                alert(t('noteSavedDesktop', { name: fileName }));
+            };
+
+            loadActiveNote();
+            renderNotesList();
+            createWindow(`📝 ${t('notes')}`, root, 680, 460, 'notes', 'sys:notes');
+        }
 
         // ==========================================
         // 💜 SUPPORT & MONERO DONATION WINDOW
@@ -2052,6 +2698,7 @@ ${NO_CONTEXTMENU_SCRIPT}
             if (!Array.isArray(OS.config.pinnedItems)) {
                 OS.config.pinnedItems = [
                     ...installedApps.map(a => ({ type: 'app', id: a.id })),
+                    { type: 'sys', id: 'notes' },
                     { type: 'sys', id: 'terminal' }
                 ];
                 OS.saveConfig().catch(() => {});
@@ -2120,6 +2767,10 @@ ${NO_CONTEXTMENU_SCRIPT}
                         label = t('manageApps');
                         visual = '🧩';
                         onClick = () => openAppManager();
+                    } else if (item.id === 'notes') {
+                        label = t('notes');
+                        visual = '📝';
+                        onClick = () => openNotesWindow();
                     } else if (item.id === 'support') {
                         label = t('support');
                         visual = '💜';
@@ -2285,6 +2936,13 @@ ${NO_CONTEXTMENU_SCRIPT}
             await refreshDesktop();
         }
 
+        function getFileIconVisual(fileName) {
+            if (/\.(mp4|webm|mkv|mov)$/i.test(fileName)) return SVGS.video;
+            if (/\.(mp3|wav|ogg|flac|m4a|aac)$/i.test(fileName)) return SVGS.audio;
+            if (/\.(png|jpe?g|gif|webp|svg|bmp|ico)$/i.test(fileName)) return SVGS.image;
+            return SVGS.file;
+        }
+
         function buildIconElement({ title, iconVisual, onDblClick, dragPayload = null, contextEntries = null, folderDropId = null }) {
             const icon = document.createElement('div');
             icon.className = 'icon';
@@ -2376,13 +3034,8 @@ ${NO_CONTEXTMENU_SCRIPT}
         }
 
         function getFileContextEntries(fileName, currentFolderId = null) {
-            const isVideo = /\.(mp4|webm|mkv)$/i.test(fileName);
-            const openFn = async () => {
-                if (isVideo) openVideoPlayer(fileName);
-                else openAppWindow(fileName, await OS.readFile(fileName), 'file:' + fileName);
-            };
             const entries = [
-                { label: `▶️ ${t('ctxOpen')}`, action: openFn }
+                { label: `▶️ ${t('ctxOpen')}`, action: () => openStoredFile(fileName) }
             ];
             if (currentFolderId) {
                 entries.push('---');
@@ -2471,14 +3124,10 @@ ${NO_CONTEXTMENU_SCRIPT}
                         }));
                     } else {
                         const fileName = entry.name;
-                        const isVideo = /\.(mp4|webm|mkv)$/i.test(fileName);
                         grid.appendChild(buildIconElement({
                             title: fileName,
-                            iconVisual: isVideo ? SVGS.video : SVGS.file,
-                            onDblClick: async () => {
-                                if (isVideo) openVideoPlayer(fileName);
-                                else openAppWindow(fileName, await OS.readFile(fileName), 'file:' + fileName);
-                            },
+                            iconVisual: getFileIconVisual(fileName),
+                            onDblClick: () => openStoredFile(fileName),
                             dragPayload: { type: 'file', name: fileName },
                             contextEntries: () => getFileContextEntries(fileName, folderId)
                         }));
@@ -2523,6 +3172,8 @@ ${NO_CONTEXTMENU_SCRIPT}
             e.preventDefault();
             showContextMenu(e.clientX, e.clientY, [
                 { label: `📁 ${t('ctxNewFolder')}`, action: () => createNewFolderInteractive() },
+                { label: `📝 ${t('ctxNewNote')}`, action: () => openNotesWindow() },
+                { label: `🔍 ${t('ctxQuickSearch')}`, action: () => openQuickLauncher() },
                 '---',
                 { label: `🧩 ${t('manageApps')}`, action: () => openAppManager() },
                 { label: `📟 ${t('terminal')}`, action: () => openTerminalWindow() },
@@ -2553,11 +3204,13 @@ ${NO_CONTEXTMENU_SCRIPT}
                 return;
             }
 
-            const file = e.dataTransfer.files[0];
-            if (!file) return;
+            const droppedFiles = Array.from(e.dataTransfer.files || []);
+            if (!droppedFiles.length) return;
 
             try {
-                await OS.saveFile(file.name, file);
+                for (const file of droppedFiles) {
+                    await OS.saveFile(file.name, file);
+                }
                 await refreshDesktop();
             } catch (err) {
                 alert('❌ ' + err.message);
@@ -2648,17 +3301,12 @@ ${NO_CONTEXTMENU_SCRIPT}
 
             // Files not placed inside a folder
             for (const fileName of OS.listFiles()) {
-                if (fileName === CONFIG_FILE || fileName === APPS_FILE || fileName === FOLDERS_FILE || fileName.startsWith(APP_FILE_PREFIX)) continue;
+                if (isSystemFileName(fileName)) continue;
                 if (isItemInAnyFolder('file', fileName)) continue;
-                const isVideo = /\.(mp4|webm|mkv)$/i.test(fileName);
-                const iconSvg = isVideo ? SVGS.video : SVGS.file;
                 desktop.appendChild(buildIconElement({
                     title: fileName,
-                    iconVisual: iconSvg,
-                    onDblClick: async () => {
-                        if (isVideo) openVideoPlayer(fileName);
-                        else openAppWindow(fileName, await OS.readFile(fileName), 'file:' + fileName);
-                    },
+                    iconVisual: getFileIconVisual(fileName),
+                    onDblClick: () => openStoredFile(fileName),
                     dragPayload: { type: 'file', name: fileName },
                     contextEntries: () => getFileContextEntries(fileName, null)
                 }));
@@ -2701,6 +3349,9 @@ ${NO_CONTEXTMENU_SCRIPT}
         function openAppManager(editId = null) {
             if (singletonWindows.appManager && document.body.contains(singletonWindows.appManager)) {
                 focusWindow(singletonWindows.appManager);
+                if (editId && typeof singletonWindows.appManager._fillFormById === 'function') {
+                    singletonWindows.appManager._fillFormById(editId);
+                }
                 return;
             }
 
@@ -2721,6 +3372,10 @@ ${NO_CONTEXTMENU_SCRIPT}
                         <div>
                             <label for="ipfs-icon">${t('ipfsIconLabel')}</label>
                             <input id="ipfs-icon" maxlength="8" value="🌐">
+                        </div>
+                        <div>
+                            <label for="ipfs-folder">${t('appFolderLabel')}</label>
+                            <select id="ipfs-folder"></select>
                         </div>
                     </div>
                     <button class="primary" id="ipfs-add-btn">${t('ipfsAddBtn')}</button>
@@ -2743,6 +3398,7 @@ ${NO_CONTEXTMENU_SCRIPT}
                 <textarea id="app-code" spellcheck="false" placeholder="<!doctype html> ..."></textarea>
                 <div class="manager-actions">
                     <button class="primary" id="app-save">${t('saveAppBtn')}</button>
+                    <button id="app-preview">${t('previewAppBtn')}</button>
                     <button id="app-new">${t('newAppBtn')}</button>
                     <button id="app-new-folder">${t('newFolderBtn')}</button>
                     <button class="snapshot" id="app-export-full">${t('exportFullBtn')}</button>
@@ -2757,6 +3413,7 @@ ${NO_CONTEXTMENU_SCRIPT}
             const ipfsCidInput = panel.querySelector('#ipfs-cid');
             const ipfsNameInput = panel.querySelector('#ipfs-name');
             const ipfsIconInput = panel.querySelector('#ipfs-icon');
+            const ipfsFolderSelect = panel.querySelector('#ipfs-folder');
 
             const nameInput = panel.querySelector('#app-name');
             const iconInput = panel.querySelector('#app-icon');
@@ -2764,19 +3421,24 @@ ${NO_CONTEXTMENU_SCRIPT}
             const codeInput = panel.querySelector('#app-code');
             const list = panel.querySelector('#app-list');
 
-            const populateFolderSelect = (selectedFolderId = '') => {
-                folderSelect.replaceChildren();
+            const populateSingleSelect = (selEl, selectedFolderId = '') => {
+                selEl.replaceChildren();
                 const rootOpt = document.createElement('option');
                 rootOpt.value = '';
                 rootOpt.textContent = t('folderDesktopRoot');
-                folderSelect.appendChild(rootOpt);
+                selEl.appendChild(rootOpt);
                 for (const fld of installedFolders) {
                     const opt = document.createElement('option');
                     opt.value = fld.id;
                     opt.textContent = `${fld.icon || '📁'} ${fld.name}`;
                     if (fld.id === selectedFolderId) opt.selected = true;
-                    folderSelect.appendChild(opt);
+                    selEl.appendChild(opt);
                 }
+            };
+
+            const populateFolderSelect = (selectedFolderId = '') => {
+                populateSingleSelect(folderSelect, selectedFolderId);
+                populateSingleSelect(ipfsFolderSelect, ipfsFolderSelect.value || '');
             };
 
             const resetForm = () => {
@@ -2826,6 +3488,25 @@ ${NO_CONTEXTMENU_SCRIPT}
                     const edit = document.createElement('button');
                     edit.textContent = t('editBtn');
                     edit.onclick = () => fillForm(app);
+
+                    const dup = document.createElement('button');
+                    dup.textContent = t('duplicateBtn');
+                    dup.onclick = async () => {
+                        try {
+                            const srcCode = await OS.readFile(APP_FILE_PREFIX + app.id + '.html');
+                            const newId = 'app_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+                            const newName = (app.name + ' (Copy)').slice(0, 48);
+                            await OS.saveFile(APP_FILE_PREFIX + newId + '.html', srcCode);
+                            installedApps.push({ id: newId, name: newName, icon: app.icon || '🧩' });
+                            await saveInstalledApps();
+                            if (parentFld) await moveItemToFolder(parentFld.id, { type: 'app', id: newId });
+                            renderList();
+                            await refreshDesktop();
+                        } catch (e) {
+                            alert(t('saveFailed') + e.message);
+                        }
+                    };
+
                     const del = document.createElement('button');
                     del.textContent = t('deleteBtn');
                     del.onclick = async () => {
@@ -2839,7 +3520,7 @@ ${NO_CONTEXTMENU_SCRIPT}
                         renderList();
                         await refreshDesktop();
                     };
-                    row.append(edit, del);
+                    row.append(edit, dup, del);
                     list.appendChild(row);
                 });
             };
@@ -2854,6 +3535,7 @@ ${NO_CONTEXTMENU_SCRIPT}
                 const autoName = `IPFS: ${parsed.cid.slice(0, 10)}…`;
                 const name = (ipfsNameInput.value.trim() || autoName).slice(0, 48);
                 const icon = (ipfsIconInput.value.trim() || '🌐').slice(0, 8);
+                const chosenFolderId = ipfsFolderSelect.value || null;
                 const id = 'app_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 
                 try {
@@ -2862,6 +3544,7 @@ ${NO_CONTEXTMENU_SCRIPT}
                     pinItemToTaskbar({ type: 'app', id }, false);
                     await saveInstalledApps();
                     await OS.saveConfig();
+                    if (chosenFolderId) await moveItemToFolder(chosenFolderId, { type: 'app', id });
                     ipfsCidInput.value = '';
                     ipfsNameInput.value = '';
                     ipfsIconInput.value = '🌐';
@@ -2871,6 +3554,16 @@ ${NO_CONTEXTMENU_SCRIPT}
                 } catch (e) {
                     alert(t('saveFailed') + e.message);
                 }
+            };
+
+            panel.querySelector('#app-preview').onclick = () => {
+                const rawCode = codeInput.value;
+                if (!rawCode.trim()) {
+                    alert(t('missingNameOrCode'));
+                    return;
+                }
+                const title = (nameInput.value.trim() || 'Preview') + ' (Preview)';
+                openAppWindow(title, rawCode, 'preview:app');
             };
 
             panel.querySelector('#app-save').onclick = async () => {
@@ -2958,7 +3651,13 @@ ${NO_CONTEXTMENU_SCRIPT}
 
             if (editing) fillForm(editing); else resetForm();
             renderList();
-            createWindow(t('manageApps'), panel, 760, 670, 'appManager', 'sys:appManager');
+            const win = createWindow(t('manageApps'), panel, 760, 670, 'appManager', 'sys:appManager');
+            if (win) {
+                win._fillFormById = (targetId) => {
+                    const found = installedApps.find(a => a.id === targetId);
+                    if (found) fillForm(found);
+                };
+            }
         }
 
         // ==========================================
@@ -3067,9 +3766,13 @@ ${NO_CONTEXTMENU_SCRIPT}
 
         function closeWindow(win) {
             if (!win) return;
-            const videoEl = win.querySelector('video');
-            if (videoEl && videoEl.src && videoEl.src.startsWith('blob:')) {
-                URL.revokeObjectURL(videoEl.src);
+            win.querySelectorAll('video, audio, img').forEach(mediaEl => {
+                if (mediaEl.src && mediaEl.src.startsWith('blob:')) {
+                    URL.revokeObjectURL(mediaEl.src);
+                }
+            });
+            if (typeof win._onClose === 'function') {
+                try { win._onClose(); } catch (_) {}
             }
             if (typeof win._cleanupListeners === 'function') {
                 win._cleanupListeners();
@@ -3266,7 +3969,7 @@ ${NO_CONTEXTMENU_SCRIPT}
                 }
             };
 
-            const onPointerUp = () => {
+            const endInteraction = () => {
                 if (isDragging || resizeState) {
                     const wasResizing = Boolean(resizeState);
                     isDragging = false;
@@ -3279,10 +3982,14 @@ ${NO_CONTEXTMENU_SCRIPT}
             };
 
             document.addEventListener('pointermove', onPointerMove);
-            document.addEventListener('pointerup', onPointerUp);
+            document.addEventListener('pointerup', endInteraction);
+            document.addEventListener('pointercancel', endInteraction);
+            window.addEventListener('blur', endInteraction);
             win._cleanupListeners = () => {
                 document.removeEventListener('pointermove', onPointerMove);
-                document.removeEventListener('pointerup', onPointerUp);
+                document.removeEventListener('pointerup', endInteraction);
+                document.removeEventListener('pointercancel', endInteraction);
+                window.removeEventListener('blur', endInteraction);
             };
 
             return win;
@@ -3300,7 +4007,7 @@ ${NO_CONTEXTMENU_SCRIPT}
         });
 
         // ==========================================
-        // 🚀 APPS & MEDIA PLAYER
+        // 🚀 APPS, MEDIA & SMART FILE VIEWER
         // ==========================================
         function openAppWindow(title, code, winKey = null) {
             const iframe = document.createElement('iframe');
@@ -3309,6 +4016,107 @@ ${NO_CONTEXTMENU_SCRIPT}
             iframe.setAttribute('referrerpolicy', 'no-referrer');
             iframe.srcdoc = ensureNoContextMenu(code);
             createWindow(title, iframe, 800, 600, null, winKey || ('doc:' + title));
+        }
+
+        async function openStoredFile(fileName) {
+            if (/\.(mp4|webm|mkv|mov)$/i.test(fileName)) {
+                return await openVideoPlayer(fileName);
+            }
+            if (/\.(mp3|wav|ogg|flac|m4a|aac)$/i.test(fileName)) {
+                return await openAudioPlayer(fileName);
+            }
+            if (/\.(png|jpe?g|gif|webp|svg|bmp|ico)$/i.test(fileName)) {
+                return await openImageViewer(fileName);
+            }
+            const content = await OS.readFile(fileName);
+            if (/\.html?$/i.test(fileName) || /^\s*(<!doctype|<html)/i.test(content)) {
+                openAppWindow(fileName, content, 'file:' + fileName);
+            } else {
+                openTextFileViewer(fileName, content);
+            }
+        }
+
+        function openTextFileViewer(fileName, initialContent) {
+            const wrap = document.createElement('div');
+            wrap.className = 'viewer-wrap';
+            wrap.innerHTML = `
+                <div class="viewer-bar">
+                    <span style="color:#aaa">📄 ${escapeHtmlAttr(fileName)}</span>
+                    <div class="viewer-bar-group">
+                        <button id="tv-copy">${t('viewerCopyBtn')}</button>
+                        <button class="primary" id="tv-save">${t('viewerSaveBtn')}</button>
+                    </div>
+                </div>
+                <textarea class="viewer-textarea" spellcheck="false"></textarea>
+            `;
+            const ta = wrap.querySelector('textarea');
+            ta.value = initialContent;
+
+            const copyBtn = wrap.querySelector('#tv-copy');
+            copyBtn.onclick = async () => {
+                try {
+                    await navigator.clipboard.writeText(ta.value);
+                    copyBtn.textContent = t('viewerCopiedBtn');
+                    setTimeout(() => { copyBtn.textContent = t('viewerCopyBtn'); }, 1800);
+                } catch (_) {}
+            };
+
+            wrap.querySelector('#tv-save').onclick = async () => {
+                await OS.saveFile(fileName, ta.value);
+                alert(t('viewerSaved', { name: fileName }));
+            };
+
+            createWindow(`📄 ${fileName}`, wrap, 680, 480, null, 'file:' + fileName);
+        }
+
+        async function openImageViewer(fileName) {
+            try {
+                const blob = await OS.getFileBlob(fileName);
+                const imgUrl = URL.createObjectURL(blob);
+                const wrap = document.createElement('div');
+                wrap.className = 'viewer-wrap';
+                wrap.innerHTML = `
+                    <div class="viewer-bar">
+                        <span style="color:#aaa">🖼️ ${escapeHtmlAttr(fileName)}</span>
+                        <div class="viewer-bar-group">
+                            <button id="iv-zoom">${t('viewerZoomActual')}</button>
+                        </div>
+                    </div>
+                    <div class="img-stage"><img class="fit" alt=""></div>
+                `;
+                const img = wrap.querySelector('img');
+                img.src = imgUrl;
+                const zoomBtn = wrap.querySelector('#iv-zoom');
+                zoomBtn.onclick = () => {
+                    const isFit = img.classList.contains('fit');
+                    img.classList.toggle('fit', !isFit);
+                    img.classList.toggle('actual', isFit);
+                    zoomBtn.textContent = isFit ? t('viewerZoomFit') : t('viewerZoomActual');
+                };
+                createWindow(`🖼️ ${fileName}`, wrap, 720, 520, null, 'img:' + fileName);
+            } catch (e) {
+                alert(t('videoLoadError', { name: fileName }) + e.message);
+            }
+        }
+
+        async function openAudioPlayer(fileName) {
+            try {
+                const fileBlob = await OS.getFileBlob(fileName);
+                const audioUrl = URL.createObjectURL(fileBlob);
+                const stage = document.createElement('div');
+                stage.className = 'audio-stage';
+                const label = document.createElement('div');
+                label.style.cssText = 'font-size:14px;font-weight:bold;color:var(--accent-color);text-align:center;word-break:break-word;';
+                label.textContent = `🎵 ${fileName}`;
+                const audioEl = document.createElement('audio');
+                audioEl.src = audioUrl;
+                audioEl.controls = true;
+                audioEl.autoplay = true;
+                stage.append(label, audioEl);
+                createWindow(`🎵 ${fileName}`, stage, 480, 220, null, 'audio:' + fileName);
+            } catch (e) {
+                alert(t('videoLoadError', { name: fileName }) + e.message);
+            }
         }
 
         async function openVideoPlayer(fileName) {
@@ -3332,13 +4140,21 @@ ${NO_CONTEXTMENU_SCRIPT}
         }
 
         // ==========================================
-        // ⚙️ SETTINGS WINDOW
+        // ⚙️ SETTINGS WINDOW (WITH LIVE PREVIEW)
         // ==========================================
         function openSettingsWindow() {
             if (singletonWindows.settings && document.body.contains(singletonWindows.settings)) {
                 focusWindow(singletonWindows.settings);
                 return;
             }
+
+            const prevConfig = {
+                lang: OS.config.lang,
+                wallpaper: OS.config.wallpaper,
+                iconSize: OS.config.iconSize,
+                accentColor: OS.config.accentColor
+            };
+            let saved = false;
 
             const form = document.createElement('div');
             form.className = 'settings-content';
@@ -3396,13 +4212,26 @@ ${NO_CONTEXTMENU_SCRIPT}
             const iconVal = form.querySelector('#icon-val');
             const accentSelect = form.querySelector('#set-accent');
 
-            iconRange.oninput = () => iconVal.innerText = iconRange.value;
+            const applyLivePreview = () => {
+                OS.config.wallpaper = bgSelect.value;
+                OS.config.iconSize = parseInt(iconRange.value, 10);
+                OS.config.accentColor = accentSelect.value;
+                OS.applyConfig();
+            };
+
+            bgSelect.onchange = applyLivePreview;
+            accentSelect.onchange = applyLivePreview;
+            iconRange.oninput = () => {
+                iconVal.innerText = iconRange.value;
+                applyLivePreview();
+            };
 
             form.querySelector('#save-settings-btn').onclick = async () => {
                 OS.config.lang = langSelect.value;
                 OS.config.wallpaper = bgSelect.value;
                 OS.config.iconSize = parseInt(iconRange.value, 10);
                 OS.config.accentColor = accentSelect.value;
+                saved = true;
 
                 await OS.saveConfig();
                 await refreshDesktop();
@@ -3440,6 +4269,7 @@ ${NO_CONTEXTMENU_SCRIPT}
                 if (!file) return;
                 try {
                     const res = await OS.importFromFile(file);
+                    saved = true;
                     alert(res.kind === 'single-html' ? t('singleHtmlImported', { name: res.name }) : t('importAllSuccess'));
                     const winEl = form.closest('.win');
                     closeWindow(winEl);
@@ -3455,11 +4285,19 @@ ${NO_CONTEXTMENU_SCRIPT}
                 alert(t('storageCleared', { count }));
             };
 
-            createWindow(t('systemSettings'), form, 410, 600, 'settings', 'sys:settings');
+            const win = createWindow(t('systemSettings'), form, 410, 600, 'settings', 'sys:settings');
+            if (win) {
+                win._onClose = () => {
+                    if (!saved) {
+                        Object.assign(OS.config, prevConfig);
+                        OS.applyConfig();
+                    }
+                };
+            }
         }
 
         // ==========================================
-        // 📟 TERMINAL WINDOW
+        // 📟 TERMINAL WINDOW (WITH HISTORY & TAB AUTOCOMPLETE)
         // ==========================================
         function openTerminalWindow() {
             const container = document.createElement('div');
@@ -3474,18 +4312,69 @@ ${NO_CONTEXTMENU_SCRIPT}
 
             const output = container.querySelector('.term-output');
             const input = container.querySelector('.term-input');
+            const history = [];
+            let historyIdx = -1;
 
-            container.addEventListener('click', () => input.focus());
+            container.addEventListener('click', () => {
+                if (window.getSelection && window.getSelection().toString()) return;
+                input.focus();
+            });
 
             input.addEventListener('keydown', async (e) => {
+                if (e.key === 'ArrowUp') {
+                    e.preventDefault();
+                    if (history.length > 0) {
+                        historyIdx = historyIdx < 0 ? history.length - 1 : Math.max(0, historyIdx - 1);
+                        input.value = history[historyIdx];
+                    }
+                    return;
+                }
+                if (e.key === 'ArrowDown') {
+                    e.preventDefault();
+                    if (history.length > 0 && historyIdx >= 0) {
+                        historyIdx++;
+                        if (historyIdx >= history.length) {
+                            historyIdx = -1;
+                            input.value = '';
+                        } else {
+                            input.value = history[historyIdx];
+                        }
+                    }
+                    return;
+                }
+                if (e.key === 'Tab') {
+                    e.preventDefault();
+                    const raw = input.value;
+                    const spaceIdx = raw.indexOf(' ');
+                    if (spaceIdx === -1) {
+                        const prefix = raw.toLowerCase();
+                        const matches = Object.keys(OS.commands).filter(c => c.startsWith(prefix));
+                        if (matches.length === 1) input.value = matches[0] + ' ';
+                    } else {
+                        const cmdPart = raw.slice(0, spaceIdx + 1);
+                        const argPrefix = raw.slice(spaceIdx + 1).toLowerCase();
+                        const candidates = [
+                            ...installedFolders.map(f => f.name),
+                            ...installedApps.map(a => a.name),
+                            ...OS.listFiles().filter(n => !isSystemFileName(n))
+                        ];
+                        const matches = candidates.filter(c => c.toLowerCase().startsWith(argPrefix));
+                        if (matches.length === 1) input.value = cmdPart + matches[0];
+                    }
+                    return;
+                }
+
                 if (e.key === 'Enter') {
                     const cmdText = input.value.trim();
                     if (!cmdText) return;
 
+                    history.push(cmdText);
+                    historyIdx = -1;
+
                     output.innerText += `root@webos:~# ${cmdText}\n`;
                     input.value = '';
 
-                    const parts = cmdText.split(' ');
+                    const parts = cmdText.split(/\s+/);
                     const cmdName = parts[0].toLowerCase();
                     const args = parts.slice(1);
 
@@ -3512,6 +4401,8 @@ ${NO_CONTEXTMENU_SCRIPT}
             const descMap = {
                 help: t('cmdHelpDesc'),
                 cls: t('cmdClsDesc'),
+                sysinfo: t('cmdSysinfoDesc'),
+                notes: t('cmdNotesDesc'),
                 apps: t('cmdAppsDesc'),
                 settings: t('cmdSettingsDesc'),
                 support: t('cmdSupportDesc'),
@@ -3521,6 +4412,8 @@ ${NO_CONTEXTMENU_SCRIPT}
                 ipfs: t('cmdIpfsDesc'),
                 open: t('cmdOpenDesc'),
                 ls: t('cmdLsDesc'),
+                cat: t('cmdCatDesc'),
+                find: t('cmdFindDesc'),
                 run: t('cmdRunDesc'),
                 rm: t('cmdRmDesc')
             };
@@ -3536,6 +4429,34 @@ ${NO_CONTEXTMENU_SCRIPT}
             outputElement.innerText = '';
             return '';
         }, 'Clears the terminal screen');
+
+        OS.registerCommand('sysinfo', () => {
+            const allFiles = OS.listFiles();
+            const userFiles = allFiles.filter(n => !isSystemFileName(n));
+            let totalBytes = 0;
+            for (const name of allFiles) {
+                const raw = OS._getRawRecord(name);
+                if (raw) totalBytes += raw.length * 2;
+            }
+            const sizeStr = totalBytes >= 1048576
+                ? `${(totalBytes / 1048576).toFixed(2)} MB`
+                : `${(totalBytes / 1024).toFixed(1)} KB`;
+            return [
+                `Web-OS Kernel   : v3.5 (Single-File GPLv3)`,
+                `Language        : ${OS.config.lang.toUpperCase()}`,
+                `Viewport        : ${window.innerWidth}x${window.innerHeight}`,
+                `LocalStorage    : ${OS.storageAvailable ? 'Available' : 'Memory-Only Fallback'}`,
+                `Snapshot Size   : ~${sizeStr} (${allFiles.length} total records)`,
+                `Installed Apps  : ${installedApps.length}`,
+                `Desktop Folders : ${installedFolders.length}`,
+                `User Files      : ${userFiles.length}`
+            ].join('\n');
+        }, 'Shows system & storage statistics');
+
+        OS.registerCommand('notes', () => {
+            openNotesWindow();
+            return '📝 ' + t('notes');
+        }, 'Opens the Quick Notes scratchpad');
 
         OS.registerCommand('apps', () => {
             openAppManager();
@@ -3621,15 +4542,16 @@ ${NO_CONTEXTMENU_SCRIPT}
 
             if (!rawUrl) return t('openUsage');
 
-            if (/^(javascript|vbscript|data):/i.test(rawUrl)) {
-                return t('openBlockedProtocol');
-            }
-
             let targetUrl = rawUrl;
             if (/^ipfs:\/\//i.test(targetUrl)) {
                 const cidPath = targetUrl.replace(/^ipfs:\/\//i, '').replace(/^\/+/, '');
+                if (!cidPath || !/^[^\s"'<>\\`]+$/.test(cidPath)) return t('openBlockedProtocol');
                 targetUrl = `http://127.0.0.1:8080/ipfs/${cidPath}`;
-            } else if (!/^[a-zA-Z][a-zA-Z0-9+.-]*:\/\//.test(targetUrl)) {
+            } else if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(targetUrl)) {
+                if (!/^https?:\/\//i.test(targetUrl)) {
+                    return t('openBlockedProtocol');
+                }
+            } else {
                 const isLocal = /^(localhost|127\.0\.0\.1|0\.0\.0\.0|\[::1\])(:\d+)?(\/|$)/i.test(targetUrl);
                 targetUrl = (isLocal ? 'http://' : 'https://') + targetUrl;
             }
@@ -3645,7 +4567,7 @@ ${NO_CONTEXTMENU_SCRIPT}
             return asWindow
                 ? t('openWinSuccess', { url: targetUrl })
                 : t('openTabSuccess', { url: targetUrl });
-        }, 'Opens a URL in a new tab or popup window (--win)');
+        }, 'Opens an http(s)/ipfs URL in a new tab or popup window (--win)');
 
         OS.registerCommand('ls', async () => {
             let out = '';
@@ -3662,7 +4584,7 @@ ${NO_CONTEXTMENU_SCRIPT}
                     out += `  ${app.icon || '🧩'} ${app.name}${parent ? ` [${parent.name}]` : ''}\n`;
                 }
             }
-            const files = OS.listFiles().filter(n => n !== CONFIG_FILE && n !== APPS_FILE && n !== FOLDERS_FILE && !n.startsWith(APP_FILE_PREFIX));
+            const files = OS.listFiles().filter(n => !isSystemFileName(n));
             if (files.length > 0) {
                 out += t('lsFilesHeader');
                 for (const name of files) {
@@ -3672,6 +4594,34 @@ ${NO_CONTEXTMENU_SCRIPT}
             }
             return out || t('lsEmpty');
         }, 'Lists folders, installed apps and stored files');
+
+        OS.registerCommand('cat', async (args) => {
+            const query = args.join(' ').trim();
+            if (!query) return t('catUsage');
+            if (isSystemFileName(query)) return t('rmProtected', { name: query });
+            if (!OS.hasFile(query)) return t('runNotFound', { name: query });
+            try {
+                return await OS.readFile(query);
+            } catch (_) {
+                return t('runNotFound', { name: query });
+            }
+        }, 'Prints the contents of a stored text file');
+
+        OS.registerCommand('find', (args) => {
+            const q = args.join(' ').trim().toLowerCase();
+            if (!q) return t('findUsage');
+            const hits = [];
+            for (const fld of installedFolders) {
+                if (fld.name.toLowerCase().includes(q)) hits.push(`  📁 ${fld.name}`);
+            }
+            for (const app of installedApps) {
+                if (app.name.toLowerCase().includes(q)) hits.push(`  ${app.icon || '🧩'} ${app.name}`);
+            }
+            for (const name of OS.listFiles().filter(n => !isSystemFileName(n))) {
+                if (name.toLowerCase().includes(q)) hits.push(`  📄 ${name}`);
+            }
+            return hits.length ? hits.join('\n') : t('lsEmpty');
+        }, 'Searches apps, folders and files by name');
 
         OS.registerCommand('run', async (args) => {
             const query = args.join(' ').trim();
@@ -3689,15 +4639,13 @@ ${NO_CONTEXTMENU_SCRIPT}
                 return t('runAppStarted', { name: app.name });
             }
 
+            if (isSystemFileName(query) || !OS.hasFile(query)) {
+                return t('runNotFound', { name: query });
+            }
+
             try {
-                if (/\.(mp4|webm|mkv)$/i.test(query)) {
-                    openVideoPlayer(query);
-                    return t('runVideoStarted', { name: query });
-                } else {
-                    const code = await OS.readFile(query);
-                    openAppWindow(query, code, 'file:' + query);
-                    return t('runFileStarted', { name: query });
-                }
+                await openStoredFile(query);
+                return t('runFileStarted', { name: query });
             } catch (e) {
                 return t('runNotFound', { name: query });
             }
@@ -3712,6 +4660,8 @@ ${NO_CONTEXTMENU_SCRIPT}
                 installedFolders = installedFolders.filter(f => f.id !== fld.id);
                 unpinItemFromTaskbar({ type: 'folder', id: fld.id }, true);
                 await saveInstalledFolders();
+                const openWin = singletonWindows['folder_' + fld.id];
+                if (openWin && document.body.contains(openWin)) closeWindow(openWin);
                 await refreshDesktop();
                 return t('rmFolderDeleted', { name: fld.name });
             }
@@ -3727,6 +4677,14 @@ ${NO_CONTEXTMENU_SCRIPT}
                 return t('rmAppDeleted', { name: removed.name });
             }
 
+            if (isSystemFileName(query)) {
+                return t('rmProtected', { name: query });
+            }
+
+            if (!OS.hasFile(query)) {
+                return t('runNotFound', { name: query });
+            }
+
             try {
                 await moveItemToFolder(null, { type: 'file', name: query });
                 await OS.deleteFile(query);
@@ -3735,8 +4693,10 @@ ${NO_CONTEXTMENU_SCRIPT}
             } catch (e) {
                 return t('rmError', { name: query });
             }
-        }, 'Deletes an app, folder or file from storage');
+        }, 'Deletes an app, folder or user file from storage');
     </script>
     <script>document.addEventListener("contextmenu", function(e) { e.preventDefault(); });</script>
+
+
 
 </body></html>

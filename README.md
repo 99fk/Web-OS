@@ -6,7 +6,10 @@
 
 ---
 
-<img width="2688" height="1512" alt="screenshot" src="https://github.com/user-attachments/assets/79ef64f5-6a1c-42da-a454-477d9003ef49" />
+<img width="99.5%" alt="screenshot" src="https://github.com/user-attachments/assets/79ef64f5-6a1c-42da-a454-477d9003ef49" />
+<p>
+  <img width="49.5%" alt="Psytrance" src="https://github.com/user-attachments/assets/7c5b6ebe-935d-4563-9bd5-e9f515a112b7" /> <img width="49.5%" alt="Chess" src="https://github.com/user-attachments/assets/45d6f25f-29ef-4e93-a37a-31397a330914" />
+</p>
 
 ---
 

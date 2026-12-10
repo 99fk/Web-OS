@@ -6,7 +6,7 @@
 
 ---
 
-<img width="1344" height="756" alt="fcb0b9ec-6eea-4bda-b708-f1b89d11385f" src="https://github.com/user-attachments/assets/8e9e0abc-4721-4ede-b8b5-1bf095c25f92" />
+<img width="2688" height="1512" alt="screenshot" src="https://github.com/user-attachments/assets/79ef64f5-6a1c-42da-a454-477d9003ef49" />
 
 ---
 
@@ -14,7 +14,7 @@
 
 - **Full-featured window manager:** Drag, 8-direction resize, step-scale (`−`/`+`), minimize, and maximize windows with automatic per-app window size memory
 - **Desktop folders & taskbar pinning:** Create folders, organize apps and files via drag & drop or context menus, and pin favorites to the taskbar quick-launch bar 📁
-- **Start menu & quick links:** Cascading Apps & Folders submenu, live clock, built-in Support dialog, and direct links to Gemini, ChatGPT, and IPFS
+- **Start menu & quick links:** Cascading Apps & Folders submenu, live clock, built-in Support dialog
 - **Portable Full-HTML Export & Import:** Save the entire Web-OS—including all installed apps, folders, files, and settings—into a single self-contained `.html` file and free up browser `localStorage` anytime 📦
 - **Built-in App Manager & IPFS CID Launcher:** Create, edit, and organize custom HTML/JS apps or pin local IPFS apps (`http://127.0.0.1:8080/ipfs/{CID}`) directly to the desktop 🌐
 - **Isolated iframe sandbox:** Runs apps safely (`allow-scripts allow-forms allow-downloads`) with disabled inner context menus and no direct access to host storage

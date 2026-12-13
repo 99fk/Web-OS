@@ -1,51 +1,54 @@
 # Web-OS
 
-**Web-OS** is a browser-based desktop environment for running HTML/JS apps, mini-games, media, and local files – all within a single file.  
+**Web-OS** is a browser-based desktop environment for running HTML/JS apps, mini-games, media, and local files — all packed into a single HTML file.
 
 [👉 Start now](https://99fk.github.io/Web-OS/)
 
 ---
 
-<img width="99.5%" alt="screenshot" src="https://github.com/user-attachments/assets/79ef64f5-6a1c-42da-a454-477d9003ef49" />
-<p>
-  <img width="49.5%" alt="Psytrance" src="https://github.com/user-attachments/assets/7c5b6ebe-935d-4563-9bd5-e9f515a112b7" /> <img width="49.5%" alt="Chess" src="https://github.com/user-attachments/assets/45d6f25f-29ef-4e93-a37a-31397a330914" />
+<p align="center">
+  <img width="24%" alt="Browser" title="Browser" src="https://github.com/user-attachments/assets/82c8969a-9136-41aa-a330-e6e6ad92aa91" />
+  <img width="24%" alt="Chess" title="Chess" src="https://github.com/user-attachments/assets/45d6f25f-29ef-4e93-a37a-31397a330914" />
+  <img width="24%" alt="Player" title="Player" src="https://github.com/user-attachments/assets/7c5b6ebe-935d-4563-9bd5-e9f515a112b7" />
+  <img width="24%" alt="Terminal" title="Terminal" src="https://github.com/user-attachments/assets/114dfb39-e941-4446-aea7-d7d53737f07d" />
 </p>
 
 ---
 
 ## ✅ Features
 
-- **Full-featured window manager:** Drag, 8-direction resize, step-scale (`−`/`+`), minimize, and maximize windows with automatic per-app window size memory
-- **Desktop folders & taskbar pinning:** Create folders, organize apps and files via drag & drop or context menus, and pin favorites to the taskbar quick-launch bar 📁
-- **Start menu & quick links:** Cascading Apps & Folders submenu, live clock, built-in Support dialog
-- **Portable Full-HTML Export & Import:** Save the entire Web-OS—including all installed apps, folders, files, and settings—into a single self-contained `.html` file and free up browser `localStorage` anytime 📦
-- **Built-in App Manager & IPFS CID Launcher:** Create, edit, and organize custom HTML/JS apps or pin local IPFS apps (`http://127.0.0.1:8080/ipfs/{CID}`) directly to the desktop 🌐
-- **Isolated iframe sandbox:** Runs apps safely (`allow-scripts allow-forms allow-downloads`) with disabled inner context menus and no direct access to host storage
-- **Drag & drop file import:** Drop files directly onto the desktop or restore full `.html` snapshots and `.json` backups 💾
-- **Interactive terminal:** `ls`, `run`, `rm`, `mkdir`, `ipfs`, `open` (`--win`), `export`, `clearstorage`, `apps`, `settings`, `support`, `cls`, `help`
+- **Window manager:** Drag, 8-direction resize, step-scale (`−`/`+`), minimize, and maximize windows with automatic per-app window size memory
+- **Desktop folders, Quick Search & taskbar pinning:** Create folders, organize apps and files via drag & drop or context menus, jump to anything via Quick Launcher (`Ctrl+K`), and pin favorites to the taskbar 📁
+- **Start menu & quick links:** Cascading Apps & Folders submenu, taskbar language switcher, fullscreen toggle, live clock, and built-in Support dialog
+- **Portable Full-HTML Export & Import:** Save the entire Web-OS—including all installed apps, folders, notes, files, and settings—into a single self-contained `.html` file and clear browser `localStorage` anytime 📦
+- **Built-in App Manager & IPFS CID Launcher:** Create, edit, and organize custom HTML/JS apps or pin local IPFS apps (`http://127.0.0.1:8080/ipfs/{CID}` / `localhost:8080`) directly to the desktop 🌐
+- **Embedded app frames:** Runs apps inside isolated `srcdoc` iframes with `no-referrer` policy and disabled inner context menus
+- **Drag & drop file import:** Drop files directly onto the desktop or restore full `.html` snapshots, `.json` backups, and `.json` patches 💾
+- **Built-in file viewers & Quick Notes:** View/edit text files, inspect images (fit / 100% zoom), play local audio/video, and keep persistent scratchpad notes
+- **Interactive terminal:** `ls`, `cat`, `find`, `run`, `rm`, `mkdir`, `ipfs`, `open` (`--win`), `notes`, `export`, `clearstorage`, `sysinfo`, `apps`, `settings`, `support`, `cls`, `help` (with command history & `Tab` autocomplete)
 - **Multi-language UI:** Supports **EN, DE, ES, FR, TR** (defaulting to English) with optional fullscreen startup and customizable wallpapers, accent colors, and icon sizes
-- **Pre-installed apps & media playback:** Includes *Welcome*, *Calculator*, *Neon Snake*, and a *Web-VLC Media Player* (supporting local files, playlists, speed control, keyboard shortcuts, and IPFS CID / URL streaming)
-- **Single-file, zero-dependency architecture:** 100% offline-capable, private, and licensed under GPL-3.0
+- **Included apps & tools:** Comes with *Web-OS Browser* (local link hub, bookmarks & IPFS CID launcher), *Pixel Studio* (image editor), *Office Clone* (documents, spreadsheets & presentations), *Web-VLC Media Player*, *Code Playground*, *Calculator*, *Welcome*, and classic offline mini-games
+- **Single-file, zero-dependency architecture:** No build step, no external frameworks, private, and licensed under GPL-3.0
 
 ---
 
 ## 💻 Usage
 
-1. **Download:** [index.html](https://99fk.github.io/Web-OS/)
-2. **Open:** In any modern browser (`file://` or via GitHub Pages)
-3. **Manage apps & files:** Launch, organize into folders, create, edit, export, and import
+1. **Run online:** Open [https://99fk.github.io/Web-OS/](https://99fk.github.io/Web-OS/) directly in your browser
+2. **Or run locally:** Download `index.html` from this repository and open it via `file://` in any modern browser
+3. **Manage apps & files:** Launch, organize into folders, create, edit, export as standalone HTML, and import
 
 ---
 
 ## 💡 Notes
 
-This project is designed to be minimalistic and self-contained.
+This project is designed to be lightweight, portable, and self-contained.
 
-You can host it on GitHub Pages or [IPFS](https://ipfs.tech), use it as a portable offline desktop, or integrate your own single-file web apps.
+You can host it on GitHub Pages or [IPFS](https://ipfs.tech), use it locally from disk, or integrate your own single-file HTML/JS apps.
 
-- No OS data is sent to the internet (custom apps can only make network requests if their own code initiates them).
-- All core functions work completely offline.
-- You can modify or expand the single HTML file yourself.
+- **Local-first & private:** Web-OS has no backend server, user accounts, or telemetry. Settings, notes, folders, and local files stay in your browser (`localStorage`) or inside your exported `.html` file.
+- **Offline vs. online usage:** Core desktop features, file viewers, notes, and local apps work offline. Opening external websites in *Web-OS Browser*, clicking external links, or loading unpinned IPFS CIDs / remote media streams requires an active network connection or a running local IPFS gateway (`127.0.0.1:8080` / `localhost:8080`).
+- **Extensible:** You can inspect, modify, or expand the single HTML file directly.
 
 ---
 

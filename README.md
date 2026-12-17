@@ -15,7 +15,7 @@
 
 ---
 
-> **No public gateways:** This tool is meant to run locally or against your own node — not behind somebody else's reverse proxy. The whole point is opening your own files without Cloudflare asking you to prove you're human first, hitting `429` sunset notices, or waiting on rate-limited gateways. If you still load it through a public gateway, expect limited read-only behavior and random breakage.
+> **No public gateways:** This tool is meant to run locally or against your own [IPFS node](https://ipfs.tech) — not behind somebody else's reverse proxy. The whole point is opening your own files without Cloudflare asking you to prove you're human first, hitting `429` sunset notices, or waiting on rate-limited gateways. If you still load it through a public gateway, expect limited read-only behavior and random breakage.
 
 ---
 
